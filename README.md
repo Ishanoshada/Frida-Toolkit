@@ -11,6 +11,7 @@ A comprehensive, well-organized collection of **660+ Frida scripts** for mobile 
   </a>
 </p>
 
+
 ---
 
 ## Table of Contents
