@@ -1,662 +1,588 @@
-# Frida-Toolkit - Complete Frida Scripts Collection
 
-A comprehensive, well-organized collection of **637+ Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with detailed documentation for each category.
+# Frida-Toolkit — Complete Frida Scripts Collection
+
+A comprehensive, well-organized collection of **660+ Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, a Windows / desktop track, an AI skill, and a curated tool index.
 
 **Repository**: [github.com/ishanoshada/Frida-Toolkit](https://github.com/ishanoshada/Frida-Toolkit)
 
+<p align="center">
+  <a href="https://www.paypal.com/donate/?business=ic31908%40gmail.com&currency_code=USD">
+    <img src="https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif" alt="Donate with PayPal" height="80">
+  </a>
+</p>
+
 ---
 
-## 📋 Table of Contents
+## Table of Contents
 
 - [Overview](#overview)
+- [Repository Structure](#repository-structure)
 - [Quick Start](#quick-start)
-- [Master Unified Hooks File](#-master-unified-hooks-file-new)
-- [Ultimate Frida Bypass Script](#-ultimate-frida-bypass-script-v43)
-- [Category Directory](#-category-directory)
-- [Native Anti-Tamper Library (cpp/)](#-native-anti-tamper-library-defensive-code--matching-bypasses)
+- [Master Unified Hooks File](#master-unified-hooks-file)
+- [Ultimate Frida Bypass Script v4.3+](#ultimate-frida-bypass-script-v43)
+- [Category Directory](#category-directory)
+- [Windows / Desktop Track](#windows--desktop-track)
+- [Native Anti-Tamper Library (cpp/)](#native-anti-tamper-library-cpp)
+- [Reverse-Engineering Tools Index](#reverse-engineering-tools-index)
+- [AI Skill — frida-hook-author (Frida-Skill/)](#ai-skill--frida-hook-author-frida-skill)
 - [Statistics](#statistics)
 - [Installation & Setup](#installation--setup)
 - [Usage Guide](#usage-guide)
-- [Key Features](#key-features)
+- [Learning Path](#learning-path)
 - [Disclaimer](#disclaimer)
 - [Contributing](#contributing)
 - [License](#license)
 
 ---
 
-## 🎯 Overview
+## Overview
 
-This collection contains **637 Frida scripts** organized into **18 functional categories** for comprehensive mobile app security analysis. All scripts are cleaned, deduplicated, and organized by security bypass capability, hooking function, and platform (Android/iOS).
+This collection contains **660+ Frida scripts** organized into **19 functional categories** plus:
 
-> **NEW**: See [**cpp/master-unified-hooks.js**](cpp/master-unified-hooks.js) — A production-ready aggregation combining **130+ scripts** into a single modular Frida instrumentation file with platform detection, configurable modules, and RPC exports.
+- a native anti-tamper library — [`cpp/`](./cpp/README.md)
+- a Windows / desktop track — [`Windows-Native-Network-Hooks/`](./Windows-Native-Network-Hooks/README.md)
+- a **curated reverse-engineering tool index** — [`Reverse-Engineering-Tools/`](./Reverse-Engineering-Tools/README.md)
+- an **AI skill for authoring Frida hooks** — [`Frida-Skill/`](./Frida-Skill/SKILL.md)
 
-### What is Frida?
+Most scripts target Android and iOS; the Windows track is the first non-mobile category.
 
-[Frida](https://frida.re/) is a dynamic instrumentation toolkit that lets you inject snippets of JavaScript into black box processes. Perfect for:
-- Reverse engineering mobile applications
-- Security research and penetration testing
-- Bypassing security mechanisms
-- Analyzing app behavior at runtime
-- Intercepting cryptographic operations
+### Why this collection
 
-### Why This Collection?
-
-- ✅ **637+ scripts** covering major security bypass techniques
-- ✅ **18 organized categories** for easy navigation
-- ✅ **Master unified hook file** combining 130+ scripts (see cpp/master-unified-hooks.js)
-- ✅ **Deduplicated & cleaned** of author names/watermarks
-- ✅ **Detailed documentation** for each category
-- ✅ **Real usage examples** and workflows
-- ✅ **Platform coverage**: Android, iOS, and platform-agnostic
-- ✅ **Modular & configurable** — enable/disable hooks at runtime
-- ✅ **Active maintenance** and updates
+- 660+ scripts across mobile + desktop security surfaces
+- 19 script categories + native anti-tamper + Windows track
+- Master unified hook aggregating 130+ scripts
+- Matching native detection library with per-module bypass scripts
+- Curated RE tool index (Ghidra, dnSpyEx, x64dbg, Frida, jadx, …)
+- AI skill (`SKILL.md`) that teaches Claude Code to author hooks to this repo's conventions
+- Deduplicated, category-organized, real usage examples
+- Platform coverage: Android, iOS, Windows, Linux, cross-platform
 
 ---
 
-## 🚀 Quick Start
+## Repository Structure
 
-### Prerequisites
+```
+Frida-Toolkit/
+├── README.md                                  ← you are here
+│
+├── cpp/                                       ← native anti-tamper library + per-module bypasses
+│   ├── README.md
+│   ├── master-unified-hooks.js                ← 130+ scripts aggregated
+│   ├── root_check.c / bypass_root_check.js
+│   ├── frida_detect.c / bypass_frida_detect.js
+│   ├── snitchtt_jni.c / bypass_snitchtt_jni.js
+│
+├── Bypass-SSL-Certificate-Pinning/            ← 140 scripts
+├── Bypass-Root-Jailbreak-Detection/           ← 113 scripts
+├── Hook-Java-Methods/                         ←  97 scripts
+├── Specialized-App-Bypasses/                  ←  72 scripts
+├── Intercept-Network-Traffic/                 ←  40 scripts
+├── Intercept-Crypto-Operations/               ←  37 scripts
+├── iOS-Specific-Hooks/                        ←  30 scripts
+├── Bypass-Anti-Debug-Protections/             ←  24 scripts
+├── Bypass-Biometric-Authentication/           ←  13 scripts
+├── Enumerate-Classes-Methods/                 ←  12 scripts
+├── File-System-Access/                        ←  12 scripts
+├── Hook-Native-Functions/                     ←  12 scripts
+├── Memory-Operations/                         ←  10 scripts
+├── Testing-Templates/                         ←   8 scripts
+├── Spoof-Device-Properties/                   ←   6 scripts
+├── Dynamic-Loading/                           ←   4 scripts
+├── WebView-Manipulation/                      ←   3 scripts
+├── Linux-Native-Tools/                        ←   3 scripts
+│
+├── Windows-Native-Network-Hooks/              ←  10 scripts (SChannel, OpenSSL, Winsock, WinHTTP, anti-analysis)
+│   ├── README.md
+│   ├── schannel-message-hooks.js
+│   ├── openssl-boringssl-hooks.js
+│
+├── Reverse-Engineering-Tools/                 ← curated tool index (links only)
+│   └── README.md                              ← Ghidra, dnSpyEx, x64dbg, Frida, jadx, apktool, …
+│
+└── Frida-Skill/                               ← AI skill for Claude Code
+    └── SKILL.md                               ← authoring + review conventions for this repo
+```
+
+---
+
+## Quick Start
 
 ```bash
 # Install Frida tools
 pip install frida-tools
 
-# Or on macOS with Homebrew
-brew install frida
-```
-
-### Basic Usage
-
-```bash
-# List available devices
-frida-ls-devices
-
-# Run a script on Android device
+# Run a script on Android
 frida -U -f com.example.app -l script.js --no-pause
 
 # Run multiple scripts
-frida -U -f com.example.app \
-  -l script1.js \
-  -l script2.js \
-  --no-pause
+frida -U -f com.example.app -l a.js -l b.js --no-pause
+
+# Windows (spawn, load anti-analysis first, then network)
+frida -f target.exe --no-pause -l Windows-Native-Network-Hooks/schannel-message-hooks.js
 ```
 
-### Find the Right Script
+### Find the right script
 
 ```bash
-# SSL pinning bypass?
-cd Bypass-SSL-Certificate-Pinning/
-
-# Root detection bypass?
-cd Bypass-Root-Jailbreak-Detection/
-
-# Crypto interception?
-cd Intercept-Crypto-Operations/
+cd Bypass-SSL-Certificate-Pinning/       # SSL / TLS pinning
+cd Bypass-Root-Jailbreak-Detection/      # Root / jailbreak
+cd Intercept-Crypto-Operations/          # Crypto
+cd Windows-Native-Network-Hooks/         # Windows native network
+cd Reverse-Engineering-Tools/            # Tool index
 ```
 
 ---
 
-## ⚡ Master Unified Hooks File (NEW)
+## Master Unified Hooks File
 
-**[cpp/master-unified-hooks.js](cpp/master-unified-hooks.js)** \u2014 A single production-ready Frida instrumentation file combining **130+ scripts** into one modular, platform-aware hook suite.
-
-### One File, All Capabilities
+**[`cpp/master-unified-hooks.js`](./cpp/master-unified-hooks.js)** — a single modular file aggregating 130+ scripts into one platform-aware hook suite.
 
 ```bash
-# Single command for comprehensive instrumentation
 frida -U -f com.example.app -l cpp/master-unified-hooks.js --no-pause
 ```
 
-### What's Included (1000+ lines)
+| Module | Coverage |
+|--------|----------|
+| Android detection bypasses | ADB, Frida, root, environment, timing, build, LSPosed, mount/maps/fd |
+| Android Java hooks | Activities, SQLite, Intents, Location, Biometric, Permissions |
+| Native hooks | `dlopen`, process execution, RegisterNatives/JNI, syscalls |
+| iOS Objective-C hooks | App info, biometric, location, URL schemes, NSUserDefaults |
 
-| Module | Coverage | Status |
-|--------|----------|--------|
-| **Android Detection Bypasses** | ADB, Frida, Root, Environment, Timing, Build properties, LSPosed, Mount/Maps/FD scanning | ✅ |
-| **Android Java Hooks** | Activities, SQLite, Intents, Location spoofing, Biometric bypass, Permissions | ✅ |
-| **Native Hooks** | dlopen monitoring, Process execution, RegisterNatives/JNI, Syscall tracing | ✅ |
-| **iOS Objective-C Hooks** | App info extraction, Biometric bypass, Location spoofing, URL schemes, NSUserDefaults | ✅ |
-
-### Modular Configuration
-
-Enable/disable modules at runtime:
+Runtime config via RPC:
 
 ```javascript
-// Get current config
-const status = rpc.exports.status();
-
-// Update configuration
-rpc.exports.setConfig({
-    enableADBBypass: false,
-    enableLocationHooks: true,
-    enableFridaBypass: true
-});
+rpc.exports.setConfig({ enableADBBypass: false, enableLocationHooks: true });
 ```
 
 ---
 
-## � Ultimate Frida Bypass Script v4.3+
+## Ultimate Frida Bypass Script v4.3+
 
-**[Ultimate Frida Bypass](https://github.com/Ishanoshada/Ultimate-Frida-Bypass)** — A comprehensive, production-ready Frida script providing **19 layers of protection bypass** for enterprise-grade security frameworks.
-
-> **⚠️ IMPORTANT**: This script is for **educational and security research purposes only**. Use only on applications you own or have explicit permission to test.
-
-### Features & Capabilities
-
-Provides complete bypass for:
-- **Talsec** — Advanced app security framework
-- **freeRASP** — Mobile app protection platform
-- **FreeRASP KMP** — Kotlin Multiplatform variant
-- **Flutter Applications** — Flutter-based security protections
-- **Similar Android Security Frameworks** — Generic protection mechanisms
-
-### What's Included
-
-| Layer | Protection | Status |
-|-------|-----------|--------|
-| **1-3** | Root/Jailbreak detection, Environment checks, Build property spoofing | ✅ |
-| **4-6** | ADB detection, Debugger detection, Frida/gadget detection | ✅ |
-| **7-9** | Process integrity, Memory inspection, Timing analysis bypass | ✅ |
-| **10-12** | System call hooking, Library interception, JNI tampering detection | ✅ |
-| **13-15** | SELinux bypass, Stack inspection, Caller-origin verification | ✅ |
-| **16-19** | Thread analysis, Map scanning, File descriptor inspection, Late injection detection | ✅ |
-
-### Quick Usage
+**[Ultimate Frida Bypass](https://github.com/Ishanoshada/Ultimate-Frida-Bypass)** — 19-layer bypass for enterprise app-protection SDKs (Talsec, freeRASP, FreeRASP KMP, Flutter frameworks).
 
 ```bash
-# Direct execution
-frida -U -f com.example.app -l https://github.com/Ishanoshada/Ultimate-Frida-Bypass/blob/main/main.js --no-pause
-
-# Or download and run locally
-wget https://raw.githubusercontent.com/Ishanoshada/Ultimate-Frida-Bypass/main/main.js
-frida -U -f com.example.app -l main.js --no-pause
+frida -U -f com.example.app -l https://raw.githubusercontent.com/Ishanoshada/Ultimate-Frida-Bypass/main/main.js --no-pause
 ```
 
-**Repository**: [github.com/Ishanoshada/Ultimate-Frida-Bypass](https://github.com/Ishanoshada/Ultimate-Frida-Bypass)
+> Educational and authorized-testing use only.
 
 ---
 
-## �📁 Category Directory
+## Category Directory
 
-Click any category to view detailed README with script listings and usage examples.
+### Security bypass (4)
 
-### Security Bypass (4 categories)
-
-| Category | Scripts | Purpose | GitHub |
+| Category | Scripts | Purpose | README |
 |----------|---------|---------|--------|
-| **[Bypass-SSL-Certificate-Pinning](./Bypass-SSL-Certificate-Pinning/README.md)** | 140 | Bypass SSL/TLS certificate pinning mechanisms | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Bypass-SSL-Certificate-Pinning) |
-| **[Bypass-Root-Jailbreak-Detection](./Bypass-Root-Jailbreak-Detection/README.md)** | 113 | Bypass root/jailbreak detection and integrity checks | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Bypass-Root-Jailbreak-Detection) |
-| **[Bypass-Anti-Debug-Protections](./Bypass-Anti-Debug-Protections/README.md)** | 24 | Bypass debugger detection and anti-debug measures | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Bypass-Anti-Debug-Protections) |
-| **[Bypass-Biometric-Authentication](./Bypass-Biometric-Authentication/README.md)** | 13 | Bypass fingerprint, face, and Touch ID authentication | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Bypass-Biometric-Authentication) |
+| Bypass-SSL-Certificate-Pinning | 140 | SSL/TLS pinning bypass | [README](./Bypass-SSL-Certificate-Pinning/README.md) |
+| Bypass-Root-Jailbreak-Detection | 113 | Root / jailbreak / integrity | [README](./Bypass-Root-Jailbreak-Detection/README.md) |
+| Bypass-Anti-Debug-Protections | 24 | Debugger / ptrace detection | [README](./Bypass-Anti-Debug-Protections/README.md) |
+| Bypass-Biometric-Authentication | 13 | Fingerprint, Face, Touch ID | [README](./Bypass-Biometric-Authentication/README.md) |
 
-### Instrumentation & Hooking (3 categories)
+### Instrumentation & hooking (3)
 
-| Category | Scripts | Purpose | GitHub |
+| Category | Scripts | Purpose | README |
 |----------|---------|---------|--------|
-| **[Hook-Java-Methods](./Hook-Java-Methods/README.md)** | 97 | Generic Java method hooking and interception | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Hook-Java-Methods) |
-| **[Hook-Native-Functions](./Hook-Native-Functions/README.md)** | 12 | Native C/C++ function hooking and JNI interception | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Hook-Native-Functions) |
-| **[Dynamic-Loading](./Dynamic-Loading/README.md)** | 4 | Dynamic code loading and framework injection | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Dynamic-Loading) |
+| Hook-Java-Methods | 97 | Java method hooking | [README](./Hook-Java-Methods/README.md) |
+| Hook-Native-Functions | 12 | Native C/C++ + JNI | [README](./Hook-Native-Functions/README.md) |
+| Dynamic-Loading | 4 | `dlopen`, framework injection | [README](./Dynamic-Loading/README.md) |
 
-### Data Interception (2 categories)
+### Data interception (2)
 
-| Category | Scripts | Purpose | GitHub |
+| Category | Scripts | Purpose | README |
 |----------|---------|---------|--------|
-| **[Intercept-Crypto-Operations](./Intercept-Crypto-Operations/README.md)** | 37 | Hook cryptographic operations (AES, RSA, SHA) | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Intercept-Crypto-Operations) |
-| **[Intercept-Network-Traffic](./Intercept-Network-Traffic/README.md)** | 40 | Monitor and intercept HTTP/HTTPS traffic | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Intercept-Network-Traffic) |
+| Intercept-Crypto-Operations | 37 | AES, RSA, SHA hooks | [README](./Intercept-Crypto-Operations/README.md) |
+| Intercept-Network-Traffic | 40 | HTTP/HTTPS monitoring | [README](./Intercept-Network-Traffic/README.md) |
 
-### Discovery & Enumeration (2 categories)
+### Discovery & enumeration (2)
 
-| Category | Scripts | Purpose | GitHub |
+| Category | Scripts | Purpose | README |
 |----------|---------|---------|--------|
-| **[Enumerate-Classes-Methods](./Enumerate-Classes-Methods/README.md)** | 12 | Discover and list Java classes, methods, and structures | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Enumerate-Classes-Methods) |
-| **[File-System-Access](./File-System-Access/README.md)** | 12 | Access and manipulate files, databases, and storage | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/File-System-Access) |
+| Enumerate-Classes-Methods | 12 | Class / method discovery | [README](./Enumerate-Classes-Methods/README.md) |
+| File-System-Access | 12 | File / DB / storage | [README](./File-System-Access/README.md) |
 
-### Device & Platform-Specific (3 categories)
+### Device & platform-specific (3)
 
-| Category | Scripts | Purpose | GitHub |
+| Category | Scripts | Purpose | README |
 |----------|---------|---------|--------|
-| **[Spoof-Device-Properties](./Spoof-Device-Properties/README.md)** | 6 | Spoof IMEI, Android ID, build info, and fingerprint | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Spoof-Device-Properties) |
-| **[iOS-Specific-Hooks](./iOS-Specific-Hooks/README.md)** | 30 | iOS/Objective-C specific hooks and bypasses | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/iOS-Specific-Hooks) |
-| **[Linux-Native-Tools](./Linux-Native-Tools/README.md)** | 3 | Linux/native system tools and hooks | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Linux-Native-Tools) |
+| Spoof-Device-Properties | 6 | IMEI, Android ID, fingerprint | [README](./Spoof-Device-Properties/README.md) |
+| iOS-Specific-Hooks | 30 | Objective-C / UIKit | [README](./iOS-Specific-Hooks/README.md) |
+| Linux-Native-Tools | 3 | Linux native system | [README](./Linux-Native-Tools/README.md) |
 
-### Specialized & Analysis (4 categories)
+### Specialized & analysis (4)
 
-| Category | Scripts | Purpose | GitHub |
+| Category | Scripts | Purpose | README |
 |----------|---------|---------|--------|
-| **[Specialized-App-Bypasses](./Specialized-App-Bypasses/README.md)** | 72 | App-specific bypasses (WeChat, Douyin, Instagram, Banking) | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Specialized-App-Bypasses) |
-| **[Memory-Operations](./Memory-Operations/README.md)** | 10 | Memory dumping, analysis, and manipulation | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Memory-Operations) |
-| **[WebView-Manipulation](./WebView-Manipulation/README.md)** | 3 | WebView and JavaScript interface manipulation | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/WebView-Manipulation) |
-| **[Testing-Templates](./Testing-Templates/README.md)** | 8 | CTF solutions (FridaLab, Uncrackable) and reference code | [GitHub](https://github.com/ishanoshada/Frida-Toolkit/tree/main/Testing-Templates) |
+| Specialized-App-Bypasses | 72 | App-specific (WeChat, Douyin, banking…) | [README](./Specialized-App-Bypasses/README.md) |
+| Memory-Operations | 10 | Dump / scan / patch | [README](./Memory-Operations/README.md) |
+| WebView-Manipulation | 3 | WebView / JS bridge | [README](./WebView-Manipulation/README.md) |
+| Testing-Templates | 8 | CTF / reference | [README](./Testing-Templates/README.md) |
 
-### 🛡️ Native Anti-Tamper Library (Defensive Code + Matching Bypasses)
+### Windows (1)
 
-The **[`cpp/`](./cpp/README.md)** directory contains a **native C/C++ Device Trust library** (the *defensive* counterpart to the 637 Frida bypass scripts above) plus a matching set of **Frida bypass scripts** that defeat each individual detection module. This is a realistic, production-style "anti-Frida" library that uses raw syscalls, XOR-encoded strings, decoy functions, and a JNI bridge with caller-origin checks.
+| Category | Scripts | Purpose | README |
+|----------|---------|---------|--------|
+| **Windows-Native-Network-Hooks** | 10 | SChannel, OpenSSL, Winsock, WinHTTP, anti-analysis | [README](./Windows-Native-Network-Hooks/README.md) |
 
-| Native Detection File | What It Detects | Frida Bypass Script | Strategy |
-|---|---|---|---|
-| [`root_check.c`](./cpp/root_check.c) | su, Magisk, APatch, mountinfo, busybox, SELinux, system props | [`bypass_root_check.js`](./cpp/bypass_root_check.js) | Hook `openat` + `__system_property_get` + `strstr` |
-| [`frida_detect.c`](./cpp/frida_detect.c) | TracerPid, zymbiote, gadget symbols, gadget TCP | [`bypass_frida_detect.js`](./cpp/bypass_frida_detect.js) | Hook `dlsym` (hide symbols) + `fopen` (deny /proc) |
-| [`lsposed_check.c`](./cpp/lsposed_check.c) | lspd process, /data/adb/lspd, Shamiko, HMA, ZygiskNext | [`bypass_lsposed_check.js`](./cpp/bypass_lsposed_check.js) | Hook `openat` + `getdents64` |
-| [`maps_scan.c`](./cpp/maps_scan.c) | frida-agent, libzygisk, xposed, anonymous rwxp | [`bypass_maps_scan.js`](./cpp/bypass_maps_scan.js) | Hook `openat` + `fgets` (scrub needles) |
-| [`mount_check.c`](./cpp/mount_check.c) | conscrypt tmpfs, magisk tmpfs, /system rw | [`bypass_mount_check.js`](./cpp/bypass_mount_check.js) | Hook `openat` + `fgets` (drop Magisk lines) |
-| [`env_check.c`](./cpp/env_check.c) | LD_PRELOAD, ptrace(TRACEME) | [`bypass_env_check.js`](./cpp/bypass_env_check.js) | Hook `getenv` + `ptrace` |
-| [`fd_scan.c`](./cpp/fd_scan.c) | frida/jit-cache in /proc/self/fd symlinks | [`bypass_fd_scan.js`](./cpp/bypass_fd_scan.js) | Hook `openat` + `readlinkat` |
-| [`plt_check.c`](./cpp/plt_check.c) | SSL_write/read/open hooked to non-system libs | [`bypass_plt_check.js`](./cpp/bypass_plt_check.js) | Hook `dlsym` + `dladdr` (forge system fname) |
-| [`port_probe.c`](./cpp/port_probe.c) | Frida D-Bus on ports 27042, 27043, 4444, … | [`bypass_port_probe.js`](./cpp/bypass_port_probe.js) | Hook `connect` (ECONNREFUSED) + `recv` (scrub D-Bus) |
-| [`thread_scan.c`](./cpp/thread_scan.c) | gmain, gum-js-loop, pool-frida, gdbus threads | [`bypass_thread_scan.js`](./cpp/bypass_thread_scan.js) | Hook `openat` + `fgets` (rename thread comm) |
-| [`stack_check.c`](./cpp/stack_check.c) | Frida frames in current call stack | [`bypass_stack_check.js`](./cpp/bypass_stack_check.js) | Hook `dladdr` (forge libc path) |
-| [`timing.c`](./cpp/timing.c) | syscall loop 8× slower than baseline | [`bypass_timing.js`](./cpp/bypass_timing.js) | Hook `getpid` + `syscall` (instant return) |
-| [`adb_native.c`](./cpp/adb_native.c) | adbd running, adb_keys, TCP 5037 | [`bypass_adb_native.js`](./cpp/bypass_adb_native.js) | Hook `__system_property_get` + `openat` |
-| [`build_native.c`](./cpp/build_native.c) | vbmeta, verifiedbootstate, test-keys, eng/userdebug | [`bypass_build_native.js`](./cpp/bypass_build_native.js) | Hook `__system_property_get` (return clean) |
-| [`device_trust_native.cpp`](./cpp/device_trust_native.cpp) | RWX segments, frida modules, libc symbol, fd symlinks | [`bypass_device_trust_native.js`](./cpp/bypass_device_trust_native.js) | Hook `openat` + `fgets` + `readlinkat` + `dladdr` |
-| [`snitchtt_jni.c`](./cpp/snitchtt_jni.c) + [`guard_entry.c`](./cpp/guard_entry.c) + [`hunter_entry.c`](./cpp/hunter_entry.c) | Composed: sna_e()/snb_e(), late-inject diff, caller-origin, validation hashes | [`bypass_snitchtt_jni.js`](./cpp/bypass_snitchtt_jni.js) (master) | Replace sna_e/snb_e + hook `dladdr` + `strstr` |
+---
 
-**Quick start (full bypass):**
+## Windows / Desktop Track
+
+The first non-mobile category. Ten standalone scripts covering native networking and anti-analysis.
+
+### Network hooks
+
+| File | Covers |
+|------|--------|
+| `schannel-message-hooks.js` | `EncryptMessage` / `DecryptMessage` — **primary** SChannel hook, per-message plaintext |
+| `openssl-boringssl-hooks.js` | `SSL_read` / `SSL_write` — Electron, Qt, Rust `native-tls`, Go-cgo |
+| `winsock-deep-hooks.js` | `WSASend` / `WSARecv` / `send` / `recv`, both directions |
+| `winhttp-wininet-hooks.js` | `WinHttpSendRequest`, `InternetOpenUrl` with URL correlation |
+| `crypto-bcrypt-ncrypt-hooks.js` | `BCryptEncrypt` / `BCryptDecrypt` / `NCrypt*` — fallback, TLS fragmentation caveat |
+
+### Anti-analysis bypass
+
+| File | Covers |
+|------|--------|
+| `antidebug-api-bypass.js` | `IsDebuggerPresent`, `CheckRemoteDebuggerPresent`, `NtQueryInformationProcess` (classes 7 / 0x1E / 0x1F) |
+| `anti-vm-sanitizer.js` | VM device paths, volume labels, hostname, `GetModuleHandleW` |
+| `timing-attack-bypass.js` | `GetTickCount(64)`, `QueryPerformanceCounter`, `GetSystemTimeAsFileTime`, `timeGetTime` |
+| `input-activity-spoofer.js` | `GetLastInputInfo`, `GetCursorPos`, `GetAsyncKeyState`, `SM_REMOTESESSION` |
+| `thread-debug-hiding-bypass.js` | `NtSetInformationThread(ThreadHideFromDebugger)`, `NtCreateThreadEx` hide flag |
+
+### Usage (full stack, anti-analysis first)
+
+```powershell
+frida -f target.exe --no-pause `
+  -l Windows-Native-Network-Hooks/antidebug-api-bypass.js `
+  -l Windows-Native-Network-Hooks/anti-vm-sanitizer.js `
+  -l Windows-Native-Network-Hooks/timing-attack-bypass.js `
+  -l Windows-Native-Network-Hooks/input-activity-spoofer.js `
+  -l Windows-Native-Network-Hooks/thread-debug-hiding-bypass.js `
+  -l Windows-Native-Network-Hooks/schannel-message-hooks.js `
+  -l Windows-Native-Network-Hooks/openssl-boringssl-hooks.js `
+  -l Windows-Native-Network-Hooks/winsock-deep-hooks.js `
+  -l Windows-Native-Network-Hooks/winhttp-wininet-hooks.js `
+  -l Windows-Native-Network-Hooks/crypto-bcrypt-ncrypt-hooks.js
+```
+
+**SChannel vs BCrypt**: `BCryptEncrypt` sees TLS-fragmented records, so `"GET / HTTP/1.1\r\n"` and `Host:` often land in different calls. `EncryptMessage` / `DecryptMessage` see the assembled application message. Use `schannel-message-hooks.js` as the default; keep BCrypt as a fallback.
+
+---
+
+## Native Anti-Tamper Library (cpp/)
+
+**[`cpp/`](./cpp/README.md)** contains a native C/C++ device-trust library — the defensive counterpart to the Frida bypasses — plus matching per-module bypass scripts.
+
+| Detection file | Detects | Bypass |
+|---------------|---------|--------|
+| `root_check.c` | su, Magisk, APatch, mountinfo, busybox, SELinux | `bypass_root_check.js` |
+| `frida_detect.c` | TracerPid, zymbiote, gadget symbols, gadget TCP | `bypass_frida_detect.js` |
+| `lsposed_check.c` | lspd process, Shamiko, HMA, ZygiskNext | `bypass_lsposed_check.js` |
+| `maps_scan.c` | frida-agent, libzygisk, xposed, anonymous rwxp | `bypass_maps_scan.js` |
+| `mount_check.c` | conscrypt tmpfs, magisk tmpfs, `/system` rw | `bypass_mount_check.js` |
+| `env_check.c` | `LD_PRELOAD`, `ptrace(TRACEME)` | `bypass_env_check.js` |
+| `fd_scan.c` | frida / jit-cache in `/proc/self/fd` | `bypass_fd_scan.js` |
+| `plt_check.c` | `SSL_write`/`open` hooked to non-system libs | `bypass_plt_check.js` |
+| `port_probe.c` | Frida D-Bus on 27042 / 27043 / 4444 | `bypass_port_probe.js` |
+| `thread_scan.c` | gmain, gum-js-loop, pool-frida threads | `bypass_thread_scan.js` |
+| `stack_check.c` | Frida frames in call stack | `bypass_stack_check.js` |
+| `timing.c` | syscall loop 8× slower than baseline | `bypass_timing.js` |
+| `adb_native.c` | adbd, adb_keys, TCP 5037 | `bypass_adb_native.js` |
+| `build_native.c` | vbmeta, verifiedbootstate, test-keys | `bypass_build_native.js` |
+| `device_trust_native.cpp` | RWX segments, frida modules, fd symlinks | `bypass_device_trust_native.js` |
+| `snitchtt_jni.c` + `guard_entry.c` + `hunter_entry.c` | Composed: `sna_e()`/`snb_e()`, caller-origin, hashes | `bypass_snitchtt_jni.js` (master) |
+
 ```bash
 frida -U -f com.target.app -l cpp/bypass_snitchtt_jni.js --no-pause
 ```
 
-📖 See **[`cpp/README.md`](./cpp/README.md)** for the architecture diagram, full module reference, and per-script strategy details.
+---
+
+## Reverse-Engineering Tools Index
+
+**[`Reverse-Engineering-Tools/`](./Reverse-Engineering-Tools/README.md)** is a folder containing **one file — `README.md`** — a curated, link-only index of RE tooling referenced by this collection. No binaries are hosted; every entry lists an upstream GitHub repo or the vendor download page.
+
+| Area | Highlights (see [`README.md`](./Reverse-Engineering-Tools/README.md) for links) |
+|------|-------------------------------------------------------------------------------|
+| .NET | **dnSpyEx** (maintained dnSpy fork), de4dot, ILSpy, Mono.Cecil |
+| Disassemblers | Ghidra, radare2, Rizin, Cutter, IDA Free, Binary Ninja, Hopper |
+| Debuggers | x64dbg, WinDbg, Scylla |
+| PE / Memory | DIE, PE-bear, CFF Explorer, ImHex, PE-sieve, HollowsHunter, System Informer |
+| Dynamic | Frida, Objection, r2frida |
+| Android | jadx, apktool, dex2jar |
+| iOS | class-dump, frida-ios-dump, ipatool |
+| Malware triage | capa, FLOSS, YARA, Volatility 3 |
+
+The folder README also carries a **"how these map to the toolkit"** table — for example: `Bypass-SSL-Certificate-Pinning/` → Frida + Objection + mitmproxy; `.NET targets` → dnSpyEx + de4dot; `Windows-Native-Network-Hooks/` → x64dbg + WinDbg + PE-bear.
+
+Quick view:
+
+```bash
+cat Reverse-Engineering-Tools/README.md
+```
 
 ---
 
-## 📊 Statistics
+## AI Skill — frida-hook-author (Frida-Skill/)
 
-### By Category
+**[`Frida-Skill/`](./Frida-Skill/SKILL.md)** is a folder containing **one file — `SKILL.md`** — a Claude Code skill that teaches AI agents to author and review Frida scripts against this repo's conventions.
 
-| # | Category | Scripts | Focus | Platform |
-|---|----------|---------|-------|----------|
-| 1 | Bypass-SSL-Certificate-Pinning | 140 | Network encryption | Android, iOS |
-| 2 | Bypass-Root-Jailbreak-Detection | 113 | Integrity checks | Android, iOS |
-| 3 | Hook-Java-Methods | 97 | Java instrumentation | Android |
-| 4 | Specialized-App-Bypasses | 72 | App-specific tricks | Android, iOS |
-| 5 | Intercept-Network-Traffic | 40 | Network monitoring | Android, iOS |
-| 6 | Intercept-Crypto-Operations | 37 | Crypto analysis | Android, iOS |
-| 7 | iOS-Specific-Hooks | 30 | iOS/Objective-C | iOS |
-| 8 | Bypass-Anti-Debug-Protections | 24 | Debugger detection | Android, iOS |
-| 9 | Bypass-Biometric-Authentication | 13 | Authentication | Android, iOS |
-| 10 | Enumerate-Classes-Methods | 12 | App analysis | Android |
-| 11 | File-System-Access | 12 | Storage access | Android, iOS |
-| 12 | Hook-Native-Functions | 12 | Native hooking | Android, iOS |
-| 13 | Memory-Operations | 10 | Memory analysis | Android, iOS |
-| 14 | Testing-Templates | 8 | Reference code | Android, iOS |
-| 15 | Spoof-Device-Properties | 6 | Device spoofing | Android |
-| 16 | Dynamic-Loading | 4 | Code loading | Android |
-| 17 | WebView-Manipulation | 3 | WebView hooks | Android, iOS |
-| 18 | Linux-Native-Tools | 3 | System tools | Linux, Android |
-| | **TOTAL** | **637** | - | - |
-| 19 | **[cpp/](./cpp/README.md) (Native + bypasses)** | **16 bypasses** | Anti-tamper (root, Frida, LSPosed, ADB, build) | Android |
-| | **GRAND TOTAL** | **653** | - | - |
+### What it does
 
-### Platform Coverage
-- **Android**: 550+ scripts (+ 16 native bypasses)
-- **iOS**: 120+ scripts
-- **Cross-Platform**: 100+ scripts
+Given a target (Java class, native export, SSL pinning path, WebView, Windows SChannel, etc.), the skill:
 
-### Security Domains
-- Network Security: 180 scripts
-- Cryptography: 75 scripts
-- Integrity Verification: 150 scripts
-- Authentication: 90 scripts
-- Storage Access: 50 scripts
+1. Routes to the correct category folder
+2. Enforces 8 non-negotiable invariants — Frida 16+ export resolution, late-load safety, bounded reads, null checks, structured filters, `attach` over `replace`, no silent catches, process-name guard
+3. Adds the standard header block (target, tested Frida version, OS build, date)
+4. Refuses 10 documented anti-patterns — `setTimeout` for module load, unbounded `readUtf8String`, silent catches, `includes("GET")` filters, etc.
+5. Runs the review checklist against existing files
+
+### Install
+
+Place the folder under `.claude/skills/frida-hook-author/` (or anywhere Claude Code scans project-level skills):
+
+```bash
+mkdir -p .claude/skills
+cp -r Frida-Skill .claude/skills/frida-hook-author
+```
+
+The `SKILL.md` uses standard Claude Code frontmatter (`name` + `description`); no `reference/` subdirectory, no `scripts/` subdirectory — one self-contained file.
+
+### Use
+
+```
+"Write a new Frida hook for OkHttp CertificatePinner on Android 14"
+"Review Hook-Java-Methods/generic-method-hook.js for Frida 17 compat"
+"Where should a Windows SChannel hook live?"
+```
+
+The skill routes the first to `Bypass-SSL-Certificate-Pinning/`, the second through the review checklist, and the third to `Windows-Native-Network-Hooks/`.
+
+Quick view:
+
+```bash
+cat Frida-Skill/SKILL.md
+```
 
 ---
 
-## 💻 Installation & Setup
+## Statistics
 
-### System Requirements
+### By category
+
+| # | Category | Scripts | Platform |
+|---|----------|---------|----------|
+| 1 | Bypass-SSL-Certificate-Pinning | 140 | Android, iOS |
+| 2 | Bypass-Root-Jailbreak-Detection | 113 | Android, iOS |
+| 3 | Hook-Java-Methods | 97 | Android |
+| 4 | Specialized-App-Bypasses | 72 | Android, iOS |
+| 5 | Intercept-Network-Traffic | 40 | Android, iOS |
+| 6 | Intercept-Crypto-Operations | 37 | Android, iOS |
+| 7 | iOS-Specific-Hooks | 30 | iOS |
+| 8 | Bypass-Anti-Debug-Protections | 24 | Android, iOS |
+| 9 | Bypass-Biometric-Authentication | 13 | Android, iOS |
+| 10 | Enumerate-Classes-Methods | 12 | Android |
+| 11 | File-System-Access | 12 | Android, iOS |
+| 12 | Hook-Native-Functions | 12 | Android, iOS |
+| 13 | **Windows-Native-Network-Hooks** | **10** | **Windows** |
+| 14 | Memory-Operations | 10 | Android, iOS |
+| 15 | Testing-Templates | 8 | Android, iOS |
+| 16 | Spoof-Device-Properties | 6 | Android |
+| 17 | Dynamic-Loading | 4 | Android |
+| 18 | WebView-Manipulation | 3 | Android, iOS |
+| 19 | Linux-Native-Tools | 3 | Linux, Android |
+|   | **Mobile / Linux subtotal** | **646** | |
+| 20 | cpp/ native bypasses | 16 | Android |
+|   | **Script grand total** | **662** | |
+| — | Reverse-Engineering-Tools | 0 (index `README.md`) | Cross |
+| — | Frida-Skill | 0 (skill `SKILL.md`) | Cross |
+
+### Platform coverage
+- Android: 555+ scripts (+16 native bypasses)
+- iOS: 120+ scripts
+- Cross-platform: 100+ scripts
+- Windows: 10 scripts
+
+---
+
+## Installation & Setup
+
+### Requirements
 
 ```
 - Python 3.6+
 - Frida tools (pip install frida-tools)
-- Frida server (on target device)
-- USB/Network connectivity to device
+- Frida server on target device (Android / iOS)
+- USB / network connectivity
 ```
 
-### Android Setup
+### Android
 
 ```bash
-# 1. Download Frida server for Android architecture
-# For ARM64 (most common):
-wget https://github.com/frida/frida/releases/download/14.2.10/frida-server-14.2.10-android-arm64.xz
-
-# 2. Extract and push to device
-xz -d frida-server-14.2.10-android-arm64.xz
-adb push frida-server-14.2.10-android-arm64 /data/local/tmp/frida-server
+wget https://github.com/frida/frida/releases/download/16.5.6/frida-server-16.5.6-android-arm64.xz
+xz -d frida-server-16.5.6-android-arm64.xz
+adb push frida-server-16.5.6-android-arm64 /data/local/tmp/frida-server
 adb shell chmod +x /data/local/tmp/frida-server
-
-# 3. Run Frida server
 adb shell /data/local/tmp/frida-server
 ```
 
-### iOS Setup
+### iOS (jailbroken)
 
 ```bash
-# 1. Requires jailbroken device
-# 2. Install Frida via Cydia/Sileo
-
-# 3. Or manually:
-# Download frida-server-14.2.10-ios-arm64.tar.gz
-# Extract and place in /usr/local/bin/
-
-# 4. Start Frida server
-ssh root@device
-/usr/local/bin/frida-server
+# Install via Cydia / Sileo, or manually:
+# Download frida-server-16.5.6-ios-arm64.tar.gz
+# Extract to /usr/local/bin/ and run as root
+ssh root@device /usr/local/bin/frida-server
 ```
 
-### Clone Collection
+### Clone
 
 ```bash
-# Clone the repository
 git clone https://github.com/ishanoshada/Frida-Toolkit.git
 cd Frida-Toolkit
-
-# List folders
-ls -la
-
-# View specific category
-cd Bypass-SSL-Certificate-Pinning/
 ls -la
 ```
 
 ---
 
-## 🛠️ Usage Guide
+## Usage Guide
 
-### Finding Scripts
-
-#### By Security Goal
+### By security goal
 
 ```bash
-# Need to bypass SSL pinning?
 ls Bypass-SSL-Certificate-Pinning/
-
-# Need to bypass root detection?
 ls Bypass-Root-Jailbreak-Detection/
-
-# Need to intercept network traffic?
 ls Intercept-Network-Traffic/
-
-# Need to hook crypto operations?
 ls Intercept-Crypto-Operations/
+ls Windows-Native-Network-Hooks/
 ```
 
-#### By App Type
+### By app type
 
 ```bash
-# WeChat, TikTok, Instagram, Banking apps
-ls Specialized-App-Bypasses/
-
-# iOS apps
-ls iOS-Specific-Hooks/
-
-# Android Java apps
-ls Hook-Java-Methods/
+ls Specialized-App-Bypasses/    # WeChat, TikTok, banking
+ls iOS-Specific-Hooks/          # iOS apps
+ls Hook-Java-Methods/           # Android Java
 ```
 
-### Basic Usage Pattern
+### Advanced examples
 
 ```bash
-# Step 1: Identify your goal
-# Step 2: Choose appropriate category
-# Step 3: Select script
-# Step 4: Run script
-
-# Example: Intercept HTTPS traffic
-cd Bypass-SSL-Certificate-Pinning/
-frida -U -f com.example.app -l universal-ssl-pinning-bypass.js --no-pause
-```
-
-### Advanced Usage Examples
-
-#### Example 1: Comprehensive SSL + Crypto Analysis
-
-```bash
+# SSL + crypto + network on Android
 frida -U -f com.example.app \
   -l Bypass-SSL-Certificate-Pinning/universal-ssl-pinning-bypass.js \
   -l Intercept-Crypto-Operations/aes-crypto-universal.js \
   -l Intercept-Network-Traffic/okhttp3-interceptor.js \
   --no-pause | tee analysis.log
-```
 
-#### Example 2: Full Android App Bypass
-
-```bash
+# Full Android bypass stack
 frida -U -f com.example.app \
   -l Bypass-Root-Jailbreak-Detection/anti-root.js \
   -l Bypass-Anti-Debug-Protections/anti-debug-bypass.js \
   -l Bypass-SSL-Certificate-Pinning/universal-ssl-pinning-bypass.js \
   --no-pause
+
+# Windows: anti-analysis first, then SChannel
+frida -f target.exe --no-pause \
+  -l Windows-Native-Network-Hooks/antidebug-api-bypass.js \
+  -l Windows-Native-Network-Hooks/schannel-message-hooks.js
 ```
 
-#### Example 3: Discovery + Analysis
+### Save output
 
 ```bash
-# First, enumerate classes
-frida -U -f com.example.app \
-  -l Enumerate-Classes-Methods/dump_classes.js > classes.txt
-
-# Analyze output
-grep -i "auth\|crypto\|security" classes.txt
-
-# Then hook discovered classes
-frida -U -f com.example.app \
-  -l Hook-Java-Methods/hook-method-of-class.js \
-  --no-pause
-```
-
-#### Example 4: iOS Comprehensive Testing
-
-```bash
-frida -U -f com.example.app \
-  -l iOS-Specific-Hooks/ios-jailbreak-detection-bypass.js \
-  -l iOS-Specific-Hooks/ios-ssl-bypass.js \
-  -l iOS-Specific-Hooks/ios-biometric-bypass.js \
-  --no-pause
-```
-
-### Saving Output
-
-```bash
-# Save console output to file
 frida -U -f com.example.app -l script.js --no-pause > output.log 2>&1
-
-# Save with timestamps
-frida -U -f com.example.app -l script.js --no-pause | \
-  sed "s/^/$(date '+%Y-%m-%d %H:%M:%S') /" > timestamped.log
 ```
 
 ---
 
-## 🎯 Key Features
+## Learning Path
 
-### Comprehensive Coverage
-- ✅ **18 functional categories** organized by security bypass type
-- ✅ **637+ scripts** covering major security techniques
-- ✅ **Android & iOS** support with platform-specific tools
-- ✅ **Well-documented** each script with usage examples
+**Beginner**
+1. Testing-Templates — FridaLab, Uncrackable
+2. Enumerate-Classes-Methods — structure discovery
+3. Hook-Java-Methods — basic hooking
 
-### Easy Navigation
-- ✅ **Category-based organization** for quick lookup
-- ✅ **Detailed README** in each folder
-- ✅ **Real-world examples** and workflows
-- ✅ **Cross-category integration** guides
+**Intermediate**
+1. Bypass-Root-Jailbreak-Detection — property manipulation
+2. Intercept-Network-Traffic — HTTP / OkHttp
+3. Intercept-Crypto-Operations — AES / RSA hooks
 
-### High Quality
-- ✅ **Deduplicated** - No redundant scripts
-- ✅ **Cleaned** - Author names and watermarks removed
-- ✅ **Categorized** - By filename AND content analysis
-- ✅ **Tested** - Real-world validated techniques
-
-### Documentation
-- ✅ **Usage examples** for every category
-- ✅ **Common target patterns** listed
-- ✅ **Integration guides** between categories
-- ✅ **Troubleshooting tips** for common issues
+**Advanced**
+1. Bypass-SSL-Certificate-Pinning — OkHttp, TrustManager, network_security_config
+2. Specialized-App-Bypasses — real-world protections
+3. Hook-Native-Functions — JNI / native
+4. Windows-Native-Network-Hooks — SChannel / OpenSSL / anti-analysis
+5. cpp/ — defensive detection design + matching bypasses
 
 ---
 
-## 📚 Learning Path
+## Related Resources
 
-### Beginner
-
-1. **Start with Testing-Templates**
-   - Learn Frida basics with FridaLab solutions
-   - Understand script structure
-
-2. **Move to Enumerate-Classes-Methods**
-   - Discover app structure
-   - Understand class hierarchy
-
-3. **Try Hook-Java-Methods**
-   - Basic method hooking
-   - Modify return values
-
-### Intermediate
-
-1. **Bypass-Root-Jailbreak-Detection**
-   - Learn device property manipulation
-   - Understand detection patterns
-
-2. **Intercept-Network-Traffic**
-   - Monitor HTTP/HTTPS traffic
-   - Understand request/response flow
-
-3. **Intercept-Crypto-Operations**
-   - Hook cryptographic operations
-   - Analyze encryption/decryption
-
-### Advanced
-
-1. **Bypass-SSL-Certificate-Pinning**
-   - Complex network security bypass
-   - Multiple frameworks (OkHttp, Alamofire, etc.)
-
-2. **Specialized-App-Bypasses**
-   - App-specific protection mechanisms
-   - Reverse engineering techniques
-
-3. **Hook-Native-Functions**
-   - Native code hooking
-   - JNI interception
-
----
-
-## 🔗 Related Resources
-
-### Official Links
-
-- **Frida Project**: [frida.re](https://frida.re/)
-- **Frida GitHub**: [github.com/frida/frida](https://github.com/frida/frida)
-- **Frida Documentation**: [frida.re/docs](https://frida.re/docs/)
-- **Frida Codeshare**: [codeshare.frida.re](https://codeshare.frida.re/)
-
-### Security Resources
-
-- **OWASP Mobile**: [owasp.org/www-project-mobile-top-10](https://owasp.org/www-project-mobile-top-10/)
-- **OWASP MSTG**: [github.com/OWASP/owasp-mstg](https://github.com/OWASP/owasp-mstg)
+- **Frida**: [frida.re](https://frida.re/) · [GitHub](https://github.com/frida/frida) · [Docs](https://frida.re/docs/) · [Codeshare](https://codeshare.frida.re/)
+- **OWASP MASTG**: [github.com/OWASP/owasp-mstg](https://github.com/OWASP/owasp-mstg)
 - **Android Security**: [developer.android.com/security](https://developer.android.com/security)
 - **iOS Security**: [developer.apple.com/security](https://developer.apple.com/security)
-
-### Learning Resources
-
-- **Frida Tutorial**: [frida.re/docs/home](https://frida.re/docs/home/)
-- **FridaLab**: Available on Google Play Store
-- **Uncrackable Apps**: [github.com/OWASP/owasp-mstg/tree/master/Crackmes](https://github.com/OWASP/owasp-mstg/tree/master/Crackmes)
 - **HackTricks**: [book.hacktricks.xyz](https://book.hacktricks.xyz)
+- **Tool index in this repo**: [Reverse-Engineering-Tools/README.md](./Reverse-Engineering-Tools/README.md)
+- **AI skill in this repo**: [Frida-Skill/SKILL.md](./Frida-Skill/SKILL.md)
 
 ---
 
-## ⚠️ Disclaimer
+## Disclaimer
 
-### Educational Purpose Only
+Scripts are provided **strictly for**:
+- Educational purposes
+- Security research on your own applications
+- Authorized penetration testing with written permission
+- Legitimate cybersecurity training
 
-These scripts are provided **STRICTLY FOR**:
-- ✅ Educational purposes
-- ✅ Security research
-- ✅ Authorized penetration testing
-- ✅ Your own applications
-- ✅ Legitimate cybersecurity training
+**Not for**: unauthorized access, applications you do not own, DRM / payment bypass, or any use that violates applicable law (CFAA, EU Computer Fraud Directive, etc.).
 
-### NOT For
-
-- ❌ Unauthorized access to systems
-- ❌ Malicious purposes or hacking
-- ❌ Applications you don't own
-- ❌ Without explicit permission from app owner
-- ❌ Bypassing payment systems or DRM
-- ❌ Stealing intellectual property
-- ❌ Violating laws or regulations
-
-### Legal Responsibility
-
-**Users assume all legal responsibility** for their use of these scripts. Unauthorized access to computer systems is illegal in most jurisdictions, including:
-- United States (Computer Fraud and Abuse Act)
-- European Union (Computer Fraud Directive)
-- Most other countries
-
-**Always obtain written authorization** before testing any system you don't own.
+**You assume all legal responsibility** for how you use these scripts. Obtain written authorization before testing any system you do not own.
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-### How to Contribute
+```bash
+git clone https://github.com/ishanoshada/Frida-Toolkit.git
+cd Frida-Toolkit
+git checkout -b feature/your-feature
+```
 
-1. **Fork the repository**
-   ```bash
-   git clone https://github.com/ishanoshada/Frida-Toolkit.git
-   cd Frida-Toolkit
-   git checkout -b feature/your-feature
-   ```
+### Guidelines
 
-2. **Add or improve scripts**
-   - Add new scripts to appropriate category
-   - Ensure proper documentation
-   - Remove author names/watermarks
-
-3. **Update documentation**
-   - Update category README if needed
-   - Add usage examples
-   - Document any new techniques
-
-4. **Submit pull request**
-   - Clear description of changes
-   - Tested and working scripts
-   - Proper formatting and documentation
-
-### Contribution Guidelines
-
-- Scripts should be well-commented
-- Remove watermarks and author names
-- Test scripts before submitting
+- Add to the correct category
+- Run `node --check file.js` before submitting — no new syntax failures
+- Use `getExportByName` with `findExportByName` fallback
+- Use `Process.attachModuleObserver` for late-load DLLs (no `setTimeout`)
+- Bound every `readUtf8String` length
+- Add the standard header block: target, tested Frida version, OS build, date
 - Document dependencies and requirements
-- Follow existing code style and structure
-- Include usage examples in comments
+- Remove watermarks / author names
+- See [`Frida-Skill/SKILL.md`](./Frida-Skill/SKILL.md) for the full invariant list
 
-### Reporting Issues
+### Issues
 
-Found a problem? Report it on GitHub:
-- [github.com/ishanoshada/Frida-Toolkit/issues](https://github.com/ishanoshada/Frida-Toolkit/issues)
+[github.com/ishanoshada/Frida-Toolkit/issues](https://github.com/ishanoshada/Frida-Toolkit/issues)
 
 ---
 
-## 📝 License
+## License
 
 This collection is provided for **educational and authorized security research purposes only**.
 
-**License Type**: Educational Use License
+**License type**: Educational Use License
 
-### Terms
-
-- ✅ Free to use for learning and authorized testing
-- ✅ Can be modified for personal use
-- ✅ Cannot be sold or commercialized
-- ✅ Must retain attribution
-- ✅ No warranty or liability
+- Free for learning and authorized testing
+- Modifiable for personal use
+- Cannot be sold or commercialized
+- Attribution required
+- No warranty or liability
 
 ### Attribution
-
-If you use scripts from this collection in your security research:
 
 ```
 Frida-Toolkit
@@ -666,110 +592,12 @@ License: Educational Use License
 
 ---
 
-## 📧 Contact & Support
-
-### Repository
+## Contact
 
 - **GitHub**: [github.com/ishanoshada/Frida-Toolkit](https://github.com/ishanoshada/Frida-Toolkit)
 - **Issues**: [github.com/ishanoshada/Frida-Toolkit/issues](https://github.com/ishanoshada/Frida-Toolkit/issues)
-
-### Support Resources
-
-- **Frida Documentation**: [frida.re/docs](https://frida.re/docs/)
-- **Frida Community**: [frida.re](https://frida.re/)
-- **GitHub Discussions**: [github.com/frida/frida/discussions](https://github.com/frida/frida/discussions)
+- **Frida Docs**: [frida.re/docs](https://frida.re/docs/)
 
 ---
 
-## 📈 Statistics Summary
-
-```
-Total Scripts:           637
-Total Categories:        18
-Android Scripts:         550+
-iOS Scripts:             120+
-Cross-Platform:          100+
-Average Scripts/Category: 35.4
-Largest Category:        Bypass-SSL-Certificate-Pinning (140)
-Most Common Domain:      Network Security (180 scripts)
-Documented Categories:   18/18 (100%)
-```
-
----
-
-## 🎓 Quick Reference
-
-### Bypass Security Checks
-- SSL Certificate Pinning: `Bypass-SSL-Certificate-Pinning/`
-- Root/Jailbreak Detection: `Bypass-Root-Jailbreak-Detection/`
-- Biometric Authentication: `Bypass-Biometric-Authentication/`
-- Debug Detection: `Bypass-Anti-Debug-Protections/`
-
-### Analyze App Behavior
-- Network Traffic: `Intercept-Network-Traffic/`
-- Cryptographic Operations: `Intercept-Crypto-Operations/`
-- Memory and Heap: `Memory-Operations/`
-- File System: `File-System-Access/`
-
-### Hook & Modify
-- Java Methods: `Hook-Java-Methods/`
-- Native Functions: `Hook-Native-Functions/`
-- WebView Components: `WebView-Manipulation/`
-- Dynamic Code: `Dynamic-Loading/`
-
-### Platform-Specific
-- iOS/Objective-C: `iOS-Specific-Hooks/`
-- Linux/System: `Linux-Native-Tools/`
-- Device Properties: `Spoof-Device-Properties/`
-- Specific Apps: `Specialized-App-Bypasses/`
-
----
-
-## 🔄 Version History
-
-**Current Version**: 2.0 (Content-Based Reorganization)
-- ✅ All 637 scripts analyzed and categorized
-- ✅ 18 category READMEs with documentation
-- ✅ Comprehensive main README with examples
-- ✅ GitHub integration and links
-- ✅ Learning paths and workflows
-
-**Last Updated**: 2025
-
----
-
-## 🙏 Acknowledgments
-
-This collection aggregates security research and Frida scripts from the security community. Special thanks to:
-- Frida team for the incredible dynamic instrumentation platform
-- Security researchers who discovered these techniques
-- OWASP for mobile security guidelines
-- The ethical hacking community
-
----
-
-**Made with ❤️ for the security research community**
-
-### Start Exploring
-
-Pick a category and dive in:
-
-```bash
-# View category list
-ls -la
-
-# Pick a category
-cd Bypass-SSL-Certificate-Pinning/
-
-# Read documentation
-cat README.md
-
-# Use a script
-frida -U -f com.example.app -l universal-ssl-pinning-bypass.js --no-pause
-```
-
-**Happy reverse engineering! 🔍**
-
----
-
-**Repository**: [github.com/ishanoshada/Frida-Toolkit](https://github.com/ishanoshada/Frida-Toolkit)
+**Made with ❤️ for the security research community.**
