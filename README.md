@@ -1,5 +1,5 @@
 
-# Frida-Toolkit — Complete Frida Scripts Collection
+# Frida-Toolkit - Complete Frida Scripts Collection
 
 A comprehensive, well-organized collection of **660+ Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, a Windows / desktop track, an AI skill, and a curated tool index.
 
@@ -602,3 +602,6 @@ License: Educational Use License
 ---
 
 **Made with ❤️ for the security research community.**
+
+![Views](https://dynamic-repo-badges.vercel.app/svg/count/7/Repository%20Views/firda-toolkit)
+
