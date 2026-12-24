@@ -1,7 +1,7 @@
 
 # Frida-Toolkit - Complete Frida Scripts Collection
 
-A comprehensive, well-organized collection of **674 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, two Windows / desktop tracks, an AI skill, and a curated tool index.
+A comprehensive, well-organized collection of **684 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, two Windows / desktop tracks, an AI skill, and a curated tool index.
 
 **Repository**: [github.com/ishanoshada/Frida-Toolkit](https://github.com/ishanoshada/Frida-Toolkit)
 
@@ -38,7 +38,7 @@ A comprehensive, well-organized collection of **674 Frida scripts** for mobile s
 
 ## Overview
 
-This collection contains **674 Frida scripts** organized into **20 functional categories** plus:
+This collection contains **684 Frida scripts** organized into **20 functional categories** plus:
 
 - a native anti-tamper library — [`cpp/`](./cpp/README.md)
 - a Windows / desktop network + anti-analysis track — [`Windows-Native-Network-Hooks/`](./Windows-Native-Network-Hooks/README.md)
@@ -50,7 +50,7 @@ Most scripts target Android and iOS; the Windows track is the first non-mobile c
 
 ### Why this collection
 
-- 674 scripts across mobile + desktop security surfaces
+- 684 scripts across mobile + desktop security surfaces
 - 20 script categories + native anti-tamper + two Windows tracks
 - Master unified hook aggregating 130+ scripts
 - Matching native detection library with per-module bypass scripts
@@ -93,7 +93,7 @@ Frida-Toolkit/
 ├── WebView-Manipulation/                      ←   3 scripts
 ├── Linux-Native-Tools/                        ←   3 scripts
 │
-├── Windows-Native-Network-Hooks/              ←  10 scripts (SChannel, OpenSSL, Winsock, WinHTTP, anti-analysis)
+├── Windows-Native-Network-Hooks/              ←  20 scripts (SChannel, OpenSSL, Winsock, WinHTTP, WinINet, anti-analysis)
 │   ├── README.md
 │   ├── schannel-message-hooks.js
 │   ├── openssl-boringssl-hooks.js
@@ -233,7 +233,7 @@ frida -U -f com.example.app -l https://raw.githubusercontent.com/Ishanoshada/Ult
 
 | Category | Scripts | Purpose | README |
 |----------|---------|---------|--------|
-| **Windows-Native-Network-Hooks** | 10 | SChannel, OpenSSL, Winsock, WinHTTP, anti-analysis | [README](./Windows-Native-Network-Hooks/README.md) |
+| **Windows-Native-Network-Hooks** | 20 | SChannel, OpenSSL, Winsock, WinHTTP, WinINet, WebSocket, pipes, anti-analysis, AMSI/ETW | [README](./Windows-Native-Network-Hooks/README.md) |
 | **Windows-Application-Hooks** | 12 | Registry, file system, tokens, license, UI, DPAPI, DNS | [README](./Windows-Application-Hooks/README.md) |
 
 ---
@@ -270,7 +270,7 @@ frida -f target.exe --no-pause `
 
 ### Windows-Native-Network-Hooks
 
-The first non-mobile category. Ten standalone scripts covering native networking and anti-analysis.
+The first non-mobile category. Twenty standalone scripts covering native networking and anti-analysis.
 
 ### Network hooks
 
@@ -281,6 +281,11 @@ The first non-mobile category. Ten standalone scripts covering native networking
 | `winsock-deep-hooks.js` | `WSASend` / `WSARecv` / `send` / `recv`, both directions |
 | `winhttp-wininet-hooks.js` | `WinHttpSendRequest`, `InternetOpenUrl` with URL correlation |
 | `crypto-bcrypt-ncrypt-hooks.js` | `BCryptEncrypt` / `BCryptDecrypt` / `NCrypt*` — fallback, TLS fragmentation caveat |
+| `wininet-http-hooks.js` | `InternetOpen`, `InternetConnect`, `HttpOpenRequest`, `HttpSendRequest`, `InternetReadFile` / `InternetWriteFile` |
+| `winhttp-websocket-hooks.js` | `WinHttpWebSocketSend` / `Receive`, `CompleteUpgrade`, `Close` |
+| `named-pipe-hooks.js` | `CreateNamedPipe`, `ConnectNamedPipe`, `WaitNamedPipe`, `CallNamedPipe`, `TransactNamedPipe` |
+| `cert-chain-validation-bypass.js` | `CertVerifyCertificateChainPolicy`, `CertVerifyTimeValidity` — self-signed / expired chain bypass |
+| `sspi-auth-hooks.js` | `AcquireCredentialsHandle`, `InitializeSecurityContext`, `AcceptSecurityContext` |
 
 ### Anti-analysis bypass
 
@@ -291,6 +296,11 @@ The first non-mobile category. Ten standalone scripts covering native networking
 | `timing-attack-bypass.js` | `GetTickCount(64)`, `QueryPerformanceCounter`, `GetSystemTimeAsFileTime`, `timeGetTime` |
 | `input-activity-spoofer.js` | `GetLastInputInfo`, `GetCursorPos`, `GetAsyncKeyState`, `SM_REMOTESESSION` |
 | `thread-debug-hiding-bypass.js` | `NtSetInformationThread(ThreadHideFromDebugger)`, `NtCreateThreadEx` hide flag |
+| `kernel-debug-query-bypass.js` | `NtQuerySystemInformation` kernel debugger info, `NtQueryInformationThread`, `NtSystemDebugControl` |
+| `module-hiding-hooks.js` | Hide modules from `GetModuleHandle(Ex)` and Toolhelp `Module32First/Next` |
+| `env-commandline-spoofer.js` | `GetEnvironmentVariableW/A`, `GetCommandLineW/A` — sandbox artifact bypass |
+| `amsi-scan-bypass.js` | `AmsiScanBuffer`, `AmsiScanString` → `AMSI_RESULT_CLEAN` |
+| `etw-trace-bypass.js` | `EtwEventWrite*`, `NtTraceEvent`, `NtTraceControl`, `EventWrite` suppression |
 
 ### Usage (full stack, anti-analysis first)
 
@@ -427,17 +437,17 @@ cat Frida-Skill/SKILL.md
 | 10 | Enumerate-Classes-Methods | 12 | Android |
 | 11 | File-System-Access | 12 | Android, iOS |
 | 12 | Hook-Native-Functions | 12 | Android, iOS |
-| 13 | **Windows-Native-Network-Hooks** | **10** | **Windows** |
+| 13 | **Windows-Native-Network-Hooks** | **20** | **Windows** |
 | 14 | Memory-Operations | 10 | Android, iOS |
 | 15 | Testing-Templates | 8 | Android, iOS |
 | 16 | Spoof-Device-Properties | 6 | Android |
 | 17 | Dynamic-Loading | 4 | Android |
 | 18 | WebView-Manipulation | 3 | Android, iOS |
 | 19 | Linux-Native-Tools | 3 | Linux, Android |
-|   | **Mobile / Linux / Windows subtotal** | **646** | |
+|   | **Mobile / Linux / Windows subtotal** | **656** | |
 | 20 | **Windows-Application-Hooks** | **12** | **Windows** |
 | 21 | cpp/ native bypasses | 16 | Android |
-|   | **Script grand total** | **674** | |
+|   | **Script grand total** | **684** | |
 | — | Reverse-Engineering-Tools | 0 (index `README.md`) | Cross |
 | — | Frida-Skill | 0 (skill `SKILL.md`) | Cross |
 
@@ -445,7 +455,7 @@ cat Frida-Skill/SKILL.md
 - Android: 555+ scripts (+16 native bypasses)
 - iOS: 120+ scripts
 - Cross-platform: 100+ scripts
-- Windows: 22 scripts (10 native network + 12 application hooks)
+- Windows: 32 scripts (20 native network + 12 application hooks)
 
 ---
 

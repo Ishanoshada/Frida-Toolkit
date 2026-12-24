@@ -13,7 +13,7 @@ Windows apps ship TLS through many different code paths. A single `BCryptEncrypt
 - **Timing and input spoofing** to defeat sandbox / idle-input heuristics
 - **Protocol reverse engineering** on desktop clients
 
-## Scripts Included (10 total)
+## Scripts Included (20 total)
 
 ### Network hooks
 | File | Covers |
@@ -23,6 +23,11 @@ Windows apps ship TLS through many different code paths. A single `BCryptEncrypt
 | `winsock-deep-hooks.js` | `WSASend` / `WSARecv` / `send` / `recv`, both directions |
 | `winhttp-wininet-hooks.js` | `WinHttpSendRequest` / `InternetOpenUrl` with URL correlation |
 | `crypto-bcrypt-ncrypt-hooks.js` | `BCryptEncrypt` / `BCryptDecrypt` / `NCrypt*` — fallback, TLS fragmentation caveat |
+| `wininet-http-hooks.js` | `InternetOpen`, `InternetConnect`, `HttpOpenRequest`, `HttpSendRequest`, `InternetReadFile` / `InternetWriteFile` |
+| `winhttp-websocket-hooks.js` | `WinHttpWebSocketSend` / `Receive`, `CompleteUpgrade`, `Close` |
+| `named-pipe-hooks.js` | `CreateNamedPipe`, `ConnectNamedPipe`, `WaitNamedPipe`, `CallNamedPipe`, `TransactNamedPipe` |
+| `cert-chain-validation-bypass.js` | `CertVerifyCertificateChainPolicy`, `CertVerifyTimeValidity` — self-signed / expired chain bypass |
+| `sspi-auth-hooks.js` | `AcquireCredentialsHandle`, `InitializeSecurityContext`, `AcceptSecurityContext` |
 
 ### Anti-analysis bypass
 | File | Covers |
@@ -32,6 +37,11 @@ Windows apps ship TLS through many different code paths. A single `BCryptEncrypt
 | `timing-attack-bypass.js` | `GetTickCount(64)`, `QueryPerformanceCounter`, `GetSystemTimeAsFileTime`, `timeGetTime` |
 | `input-activity-spoofer.js` | `GetLastInputInfo`, `GetCursorPos`, `GetAsyncKeyState`, `SM_REMOTESESSION` |
 | `thread-debug-hiding-bypass.js` | `NtSetInformationThread(ThreadHideFromDebugger)`, `NtCreateThreadEx` hide flag |
+| `kernel-debug-query-bypass.js` | `NtQuerySystemInformation(SystemKernelDebuggerInformation)`, `NtQueryInformationThread(ThreadHideFromDebugger)`, `NtSystemDebugControl` |
+| `module-hiding-hooks.js` | Hide modules from `GetModuleHandle(Ex)` and Toolhelp `Module32First/Next` |
+| `env-commandline-spoofer.js` | `GetEnvironmentVariableW/A`, `GetCommandLineW/A` — sandbox artifact bypass |
+| `amsi-scan-bypass.js` | `AmsiScanBuffer`, `AmsiScanString` → `AMSI_RESULT_CLEAN`; late-load safe |
+| `etw-trace-bypass.js` | `EtwEventWrite*`, `NtTraceEvent`, `NtTraceControl`, `EventWrite` suppression |
 
 ## Usage Examples
 
@@ -53,6 +63,31 @@ frida -f target.exe --no-pause `
   -l winsock-deep-hooks.js `
   -l winhttp-wininet-hooks.js `
   -l crypto-bcrypt-ncrypt-hooks.js
+```
+
+### Capture WinINet traffic
+```powershell
+frida -f target.exe --no-pause -l wininet-http-hooks.js
+```
+
+### WebSocket frames (WinHTTP)
+```powershell
+frida -f target.exe --no-pause -l winhttp-websocket-hooks.js
+```
+
+### Bypass certificate chain validation + AMSI + ETW
+```powershell
+frida -f target.exe --no-pause `
+  -l cert-chain-validation-bypass.js `
+  -l amsi-scan-bypass.js `
+  -l etw-trace-bypass.js
+```
+
+### Hide a module / spoof env + command line (RPC)
+```js
+rpc.exports.hideModule("frida");
+rpc.exports.setEnv("USERNAME", "analyst");
+rpc.exports.setCommandLine("target.exe --safe");
 ```
 
 ### Attach to a running process
@@ -97,7 +132,8 @@ Anti-analysis hooks use `Interceptor.attach` with `onLeave` return-value rewrite
 
 - **`Bypass-SSL-Certificate-Pinning`** — combine when pinning is checked at the SSPI/OpenSSL layer
 - **`Intercept-Crypto-Operations`** — layer `crypto-bcrypt-ncrypt-hooks.js` under message hooks to see both views
-- **`Windows-Anti-Analysis-Bypass`** — the four anti-analysis files in this folder are importable as-is if you split them into that category
+- **`Windows-Application-Hooks`** — application/OS hooks (registry, FS, tokens, license, clipboard, process hiding); pair `dns-discovery-hooks.js` there with the network hooks here
+- **`Windows-Anti-Analysis-Bypass`** — the anti-analysis files in this folder are importable as-is if you split them into that category
 - **`Hook-Java-Methods`** — not applicable; this folder is pure native, no JVM
 
 ## Testing Workflow
@@ -121,6 +157,8 @@ frida -n target.exe -e "Process.enumerateModules().filter(m => /ssl|bcrypt|ncryp
 - **Go binaries with pure-Go TLS** don't call `SSL_*` exports. Consider Go-specific symbol hooks (separate category).
 - **Ciphertext that looks like HTTP** — a rare but real false-positive. Reduce by tightening the `looksHttp` regex per target.
 - **No process-name guard by default.** `-n` on the wrong PID will hook a stranger's crypto. Add a name check in your runner.
+- **AMSI / ETW hooks are best-effort.** Kernel-level ETW providers (Threat-Intelligence/ETW-TI) and PPL-protected AMSI cannot be suppressed from userland.
+- **Certificate validation bypass only covers crypt32 chain APIs.** Apps that verify certificates with custom code or OpenSSL must still use their own hooks (`openssl-boringssl-hooks.js` plus manual pinning removal).
 
 ## Security & Legal
 
