@@ -17,7 +17,7 @@ Most scripts work on both iOS and macOS when Objective-C is available; iOS-only 
 - **Data inspection** — NSUserDefaults, plist files, pasteboard, HTTP cookies, UUID/IDFV spoofing
 - **macOS desktop analysis** — Keychain queries, SecTrust validation, NSWorkspace opens, AppleScript
 
-## Scripts Included (30 total)
+## Scripts Included (45 total)
 
 ### Runtime enumeration
 | File | Purpose |
@@ -60,6 +60,25 @@ Most scripts work on both iOS and macOS when Objective-C is available; iOS-only 
 | `bypass-ssl-ios13.js` | BoringSSL `SSL_set_custom_verify` bypass |
 | `bypass-flutter-ssl.js` | Pattern-scan Flutter `ssl_verify_result` bypass |
 | `ios-biometric-bypass.js` | Force `LAContext` reply block to success |
+| `bypass-ssl-pinning-afnetworking.js` | AFNetworking `AFSecurityPolicy` + challenge block bypass |
+| `bypass-ssl-pinning-nsurlsession.js` | Hook `NSURLSession` challenge delegates across all classes |
+| `bypass-jailbreak-native-fs.js` | Hide jailbreak paths from `stat`/`access`/`open`/`fopen`/`opendir` |
+| `bypass-debugger-detection.js` | Neutralize `ptrace` and clear `P_TRACED` from `sysctl` |
+| `bypass-frida-detection.js` | Hide Frida env vars, `dlopen`/`dlsym` artifacts and paths |
+
+### Advanced hooking & tracing
+| File | Purpose |
+|------|---------|
+| `hook-objc-msg-send.js` | Trace `objc_msgSend` messages matching a regex (RPC `start`/`stop`) |
+| `hook-matching-methods-force-bool.js` | Auto-find methods by regex and force boolean returns |
+| `hook-method-arguments-modify.js` | RPC rewrite method args (string/bool/int/pointer) |
+| `stalker-trace-method.js` | Stalker call-summary trace of a specific method |
+| `hook-network-requests.js` | Log `NSURLSession` / `NSURLConnection` URL, headers and body |
+| `hook-seckey-crypto.js` | Log `SecKeyEncrypt`/`Decrypt`/`CreateSignature`/`VerifySignature` |
+| `hook-ui-events.js` | Log `UIControl` actions, view-controller lifecycle, gestures |
+| `hook-webview-js-bridge.js` | Log `WKWebView`/`UIWebView` JS eval and message handlers |
+| `hook-file-operations.js` | Log `NSFileManager`, `NSData`/`NSString` file writes |
+| `hook-swift-methods.js` | Enumerate and hook mangled Swift symbols in the main binary |
 
 ### macOS desktop hooks
 | File | Purpose |
@@ -103,6 +122,21 @@ rpc.exports.hook("JailbreakDetection", "+ isJail", "0x1");
 
 // dump a plist
 rpc.exports.readFile("/var/mobile/Containers/Data/Application/.../Library/Preferences/com.example.plist");
+
+// trace ObjC messages for a class/selector regex
+rpc.exports.start("Jailbreak|isDebugged");
+
+// auto-force matching boolean methods to false
+rpc.exports.scan("(jail|debug|frida|tamper)", false);
+
+// rewrite the first argument of a method (index 2 = first ObjC arg)
+rpc.exports.hook("LoginViewController", "- loginWithUsername:password:", 2, "string", "admin");
+
+// Stalker call summary for a method
+rpc.exports.trace("ViewController", "- viewDidLoad:", 15);
+
+// Swift Swift symbols in the main binary
+rpc.exports.hook("$s", 50);
 ```
 
 ### Load a stack

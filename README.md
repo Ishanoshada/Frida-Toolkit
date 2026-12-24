@@ -1,7 +1,7 @@
 
 # Frida-Toolkit - Complete Frida Scripts Collection
 
-A comprehensive, well-organized collection of **714 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, Windows and Apple (iOS/macOS) desktop tracks, an AI skill, and a curated tool index.
+A comprehensive, well-organized collection of **729 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, Windows and Apple (iOS/macOS) desktop tracks, an AI skill, and a curated tool index.
 
 **Repository**: [github.com/ishanoshada/Frida-Toolkit](https://github.com/ishanoshada/Frida-Toolkit)
 
@@ -38,7 +38,7 @@ A comprehensive, well-organized collection of **714 Frida scripts** for mobile s
 
 ## Overview
 
-This collection contains **714 Frida scripts** organized into **21 functional categories** plus:
+This collection contains **729 Frida scripts** organized into **21 functional categories** plus:
 
 - a native anti-tamper library — [`cpp/`](./cpp/README.md)
 - a Windows / desktop network + anti-analysis track — [`Windows-Native-Network-Hooks/`](./Windows-Native-Network-Hooks/README.md)
@@ -51,7 +51,7 @@ Most scripts target Android and iOS; the Windows track is the first non-mobile c
 
 ### Why this collection
 
-- 714 scripts across mobile + desktop security surfaces
+- 729 scripts across mobile + desktop security surfaces
 - 21 script categories + native anti-tamper + Windows and Apple tracks
 - Master unified hook aggregating 130+ scripts
 - Matching native detection library with per-module bypass scripts
@@ -104,7 +104,7 @@ Frida-Toolkit/
 │   ├── registry-hooks.js
 │   ├── license-check-bypass.js
 │
-├── macOS-iOS-Hooks/                           ←  30 scripts (ObjC runtime, UIKit/AppKit, CommonCrypto, Keychain, SecTrust, ...)
+├── macOS-iOS-Hooks/                           ←  45 scripts (ObjC runtime, UIKit/AppKit, CommonCrypto, Keychain, SecTrust, bypasses, tracing, ...)
 │   ├── README.md
 │   ├── find-app-classes-methods.js
 │   ├── bypass-ssl-ios13.js
@@ -226,7 +226,7 @@ frida -U -f com.example.app -l https://raw.githubusercontent.com/Ishanoshada/Ult
 |----------|---------|---------|--------|
 | Spoof-Device-Properties | 6 | IMEI, Android ID, fingerprint | [README](./Spoof-Device-Properties/README.md) |
 | iOS-Specific-Hooks | 30 | Objective-C / UIKit | [README](./iOS-Specific-Hooks/README.md) |
-| macOS-iOS-Hooks | 30 | ObjC runtime, CommonCrypto, Keychain, SecTrust, AppKit | [README](./macOS-iOS-Hooks/README.md) |
+| macOS-iOS-Hooks | 45 | ObjC runtime, CommonCrypto, Keychain, SecTrust, AppKit, bypasses, tracing | [README](./macOS-iOS-Hooks/README.md) |
 | Linux-Native-Tools | 3 | Linux native system | [README](./Linux-Native-Tools/README.md) |
 
 ### Specialized & analysis (4)
@@ -453,17 +453,17 @@ cat Frida-Skill/SKILL.md
 | 17 | Dynamic-Loading | 4 | Android |
 | 18 | WebView-Manipulation | 3 | Android, iOS |
 | 19 | Linux-Native-Tools | 3 | Linux, Android |
-| 20 | **macOS-iOS-Hooks** | **30** | **iOS, macOS** |
-|   | **Mobile / Linux / Windows / Apple subtotal** | **686** | |
+| 20 | **macOS-iOS-Hooks** | **45** | **iOS, macOS** |
+|   | **Mobile / Linux / Windows / Apple subtotal** | **701** | |
 | 21 | **Windows-Application-Hooks** | **12** | **Windows** |
 | 22 | cpp/ native bypasses | 16 | Android |
-|   | **Script grand total** | **714** | |
+|   | **Script grand total** | **729** | |
 | — | Reverse-Engineering-Tools | 0 (index `README.md`) | Cross |
 | — | Frida-Skill | 0 (skill `SKILL.md`) | Cross |
 
 ### Platform coverage
 - Android: 555+ scripts (+16 native bypasses)
-- iOS: 150+ scripts
+- iOS: 165+ scripts
 - macOS: 4 dedicated scripts (+ shared Apple runtime hooks)
 - Cross-platform: 100+ scripts
 - Windows: 32 scripts (20 native network + 12 application hooks)
