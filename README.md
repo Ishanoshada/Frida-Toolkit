@@ -1,7 +1,7 @@
 
 # Frida-Toolkit - Complete Frida Scripts Collection
 
-A comprehensive, well-organized collection of **684 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, two Windows / desktop tracks, an AI skill, and a curated tool index.
+A comprehensive, well-organized collection of **714 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, Windows and Apple (iOS/macOS) desktop tracks, an AI skill, and a curated tool index.
 
 **Repository**: [github.com/ishanoshada/Frida-Toolkit](https://github.com/ishanoshada/Frida-Toolkit)
 
@@ -38,11 +38,12 @@ A comprehensive, well-organized collection of **684 Frida scripts** for mobile s
 
 ## Overview
 
-This collection contains **684 Frida scripts** organized into **20 functional categories** plus:
+This collection contains **714 Frida scripts** organized into **21 functional categories** plus:
 
 - a native anti-tamper library — [`cpp/`](./cpp/README.md)
 - a Windows / desktop network + anti-analysis track — [`Windows-Native-Network-Hooks/`](./Windows-Native-Network-Hooks/README.md)
 - a Windows / desktop application hooks track — [`Windows-Application-Hooks/`](./Windows-Application-Hooks/README.md)
+- an Apple (iOS + macOS) runtime, crypto, and bypass track — [`macOS-iOS-Hooks/`](./macOS-iOS-Hooks/README.md)
 - a **curated reverse-engineering tool index** — [`Reverse-Engineering-Tools/`](./Reverse-Engineering-Tools/README.md)
 - an **AI skill for authoring Frida hooks** — [`Frida-Skill/`](./Frida-Skill/SKILL.md)
 
@@ -50,8 +51,8 @@ Most scripts target Android and iOS; the Windows track is the first non-mobile c
 
 ### Why this collection
 
-- 684 scripts across mobile + desktop security surfaces
-- 20 script categories + native anti-tamper + two Windows tracks
+- 714 scripts across mobile + desktop security surfaces
+- 21 script categories + native anti-tamper + Windows and Apple tracks
 - Master unified hook aggregating 130+ scripts
 - Matching native detection library with per-module bypass scripts
 - Curated RE tool index (Ghidra, dnSpyEx, x64dbg, Frida, jadx, …)
@@ -103,6 +104,12 @@ Frida-Toolkit/
 │   ├── registry-hooks.js
 │   ├── license-check-bypass.js
 │
+├── macOS-iOS-Hooks/                           ←  30 scripts (ObjC runtime, UIKit/AppKit, CommonCrypto, Keychain, SecTrust, ...)
+│   ├── README.md
+│   ├── find-app-classes-methods.js
+│   ├── bypass-ssl-ios13.js
+│   ├── macos-sec-trust-bypass.js
+│
 ├── Reverse-Engineering-Tools/                 ← curated tool index (links only)
 │   └── README.md                              ← Ghidra, dnSpyEx, x64dbg, Frida, jadx, apktool, …
 │
@@ -139,6 +146,7 @@ cd Bypass-Root-Jailbreak-Detection/      # Root / jailbreak
 cd Intercept-Crypto-Operations/          # Crypto
 cd Windows-Native-Network-Hooks/         # Windows native network
 cd Windows-Application-Hooks/            # Windows app / OS hooks
+cd macOS-iOS-Hooks/                      # Apple iOS / macOS hooks
 cd Reverse-Engineering-Tools/            # Tool index
 ```
 
@@ -212,12 +220,13 @@ frida -U -f com.example.app -l https://raw.githubusercontent.com/Ishanoshada/Ult
 | Enumerate-Classes-Methods | 12 | Class / method discovery | [README](./Enumerate-Classes-Methods/README.md) |
 | File-System-Access | 12 | File / DB / storage | [README](./File-System-Access/README.md) |
 
-### Device & platform-specific (3)
+### Device & platform-specific (4)
 
 | Category | Scripts | Purpose | README |
 |----------|---------|---------|--------|
 | Spoof-Device-Properties | 6 | IMEI, Android ID, fingerprint | [README](./Spoof-Device-Properties/README.md) |
 | iOS-Specific-Hooks | 30 | Objective-C / UIKit | [README](./iOS-Specific-Hooks/README.md) |
+| macOS-iOS-Hooks | 30 | ObjC runtime, CommonCrypto, Keychain, SecTrust, AppKit | [README](./macOS-iOS-Hooks/README.md) |
 | Linux-Native-Tools | 3 | Linux native system | [README](./Linux-Native-Tools/README.md) |
 
 ### Specialized & analysis (4)
@@ -444,16 +453,18 @@ cat Frida-Skill/SKILL.md
 | 17 | Dynamic-Loading | 4 | Android |
 | 18 | WebView-Manipulation | 3 | Android, iOS |
 | 19 | Linux-Native-Tools | 3 | Linux, Android |
-|   | **Mobile / Linux / Windows subtotal** | **656** | |
-| 20 | **Windows-Application-Hooks** | **12** | **Windows** |
-| 21 | cpp/ native bypasses | 16 | Android |
-|   | **Script grand total** | **684** | |
+| 20 | **macOS-iOS-Hooks** | **30** | **iOS, macOS** |
+|   | **Mobile / Linux / Windows / Apple subtotal** | **686** | |
+| 21 | **Windows-Application-Hooks** | **12** | **Windows** |
+| 22 | cpp/ native bypasses | 16 | Android |
+|   | **Script grand total** | **714** | |
 | — | Reverse-Engineering-Tools | 0 (index `README.md`) | Cross |
 | — | Frida-Skill | 0 (skill `SKILL.md`) | Cross |
 
 ### Platform coverage
 - Android: 555+ scripts (+16 native bypasses)
-- iOS: 120+ scripts
+- iOS: 150+ scripts
+- macOS: 4 dedicated scripts (+ shared Apple runtime hooks)
 - Cross-platform: 100+ scripts
 - Windows: 32 scripts (20 native network + 12 application hooks)
 
@@ -571,9 +582,10 @@ frida -U -f com.example.app -l script.js --no-pause > output.log 2>&1
 1. Bypass-SSL-Certificate-Pinning — OkHttp, TrustManager, network_security_config
 2. Specialized-App-Bypasses — real-world protections
 3. Hook-Native-Functions — JNI / native
-4. Windows-Native-Network-Hooks — SChannel / OpenSSL / anti-analysis
-5. Windows-Application-Hooks — registry / license / DPAPI / process hiding
-6. cpp/ — defensive detection design + matching bypasses
+4. Windows-Native-Network-Hooks - SChannel / OpenSSL / anti-analysis
+5. Windows-Application-Hooks - registry / license / DPAPI / process hiding
+6. macOS-iOS-Hooks - ObjC runtime, crypto interception, Keychain / SecTrust
+7. cpp/ - defensive detection design + matching bypasses
 
 ---
 
