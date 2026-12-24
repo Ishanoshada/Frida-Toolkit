@@ -1,7 +1,7 @@
 
 # Frida-Toolkit - Complete Frida Scripts Collection
 
-A comprehensive, well-organized collection of **660+ Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, a Windows / desktop track, an AI skill, and a curated tool index.
+A comprehensive, well-organized collection of **674 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, two Windows / desktop tracks, an AI skill, and a curated tool index.
 
 **Repository**: [github.com/ishanoshada/Frida-Toolkit](https://github.com/ishanoshada/Frida-Toolkit)
 
@@ -38,10 +38,11 @@ A comprehensive, well-organized collection of **660+ Frida scripts** for mobile 
 
 ## Overview
 
-This collection contains **660+ Frida scripts** organized into **19 functional categories** plus:
+This collection contains **674 Frida scripts** organized into **20 functional categories** plus:
 
 - a native anti-tamper library — [`cpp/`](./cpp/README.md)
-- a Windows / desktop track — [`Windows-Native-Network-Hooks/`](./Windows-Native-Network-Hooks/README.md)
+- a Windows / desktop network + anti-analysis track — [`Windows-Native-Network-Hooks/`](./Windows-Native-Network-Hooks/README.md)
+- a Windows / desktop application hooks track — [`Windows-Application-Hooks/`](./Windows-Application-Hooks/README.md)
 - a **curated reverse-engineering tool index** — [`Reverse-Engineering-Tools/`](./Reverse-Engineering-Tools/README.md)
 - an **AI skill for authoring Frida hooks** — [`Frida-Skill/`](./Frida-Skill/SKILL.md)
 
@@ -49,8 +50,8 @@ Most scripts target Android and iOS; the Windows track is the first non-mobile c
 
 ### Why this collection
 
-- 660+ scripts across mobile + desktop security surfaces
-- 19 script categories + native anti-tamper + Windows track
+- 674 scripts across mobile + desktop security surfaces
+- 20 script categories + native anti-tamper + two Windows tracks
 - Master unified hook aggregating 130+ scripts
 - Matching native detection library with per-module bypass scripts
 - Curated RE tool index (Ghidra, dnSpyEx, x64dbg, Frida, jadx, …)
@@ -97,6 +98,11 @@ Frida-Toolkit/
 │   ├── schannel-message-hooks.js
 │   ├── openssl-boringssl-hooks.js
 │
+├── Windows-Application-Hooks/                 ←  12 scripts (registry, FS, tokens, license, UI, DPAPI, DNS, ...)
+│   ├── README.md
+│   ├── registry-hooks.js
+│   ├── license-check-bypass.js
+│
 ├── Reverse-Engineering-Tools/                 ← curated tool index (links only)
 │   └── README.md                              ← Ghidra, dnSpyEx, x64dbg, Frida, jadx, apktool, …
 │
@@ -120,6 +126,9 @@ frida -U -f com.example.app -l a.js -l b.js --no-pause
 
 # Windows (spawn, load anti-analysis first, then network)
 frida -f target.exe --no-pause -l Windows-Native-Network-Hooks/schannel-message-hooks.js
+
+# Windows application hooks (registry / license / UI / toolhelp)
+frida -f target.exe --no-pause -l Windows-Application-Hooks/registry-hooks.js
 ```
 
 ### Find the right script
@@ -129,6 +138,7 @@ cd Bypass-SSL-Certificate-Pinning/       # SSL / TLS pinning
 cd Bypass-Root-Jailbreak-Detection/      # Root / jailbreak
 cd Intercept-Crypto-Operations/          # Crypto
 cd Windows-Native-Network-Hooks/         # Windows native network
+cd Windows-Application-Hooks/            # Windows app / OS hooks
 cd Reverse-Engineering-Tools/            # Tool index
 ```
 
@@ -219,15 +229,46 @@ frida -U -f com.example.app -l https://raw.githubusercontent.com/Ishanoshada/Ult
 | WebView-Manipulation | 3 | WebView / JS bridge | [README](./WebView-Manipulation/README.md) |
 | Testing-Templates | 8 | CTF / reference | [README](./Testing-Templates/README.md) |
 
-### Windows (1)
+### Windows (2)
 
 | Category | Scripts | Purpose | README |
 |----------|---------|---------|--------|
 | **Windows-Native-Network-Hooks** | 10 | SChannel, OpenSSL, Winsock, WinHTTP, anti-analysis | [README](./Windows-Native-Network-Hooks/README.md) |
+| **Windows-Application-Hooks** | 12 | Registry, file system, tokens, license, UI, DPAPI, DNS | [README](./Windows-Application-Hooks/README.md) |
 
 ---
 
-## Windows / Desktop Track
+## Windows / Desktop Tracks
+
+Two categories cover non-mobile targets: **Windows-Native-Network-Hooks** (native networking + anti-analysis) and **Windows-Application-Hooks** (application/OS surfaces).
+
+### Windows-Application-Hooks
+
+Twelve standalone scripts covering OS and application behavior. Full details: [`Windows-Application-Hooks/README.md`](./Windows-Application-Hooks/README.md).
+
+| File | Covers |
+|------|--------|
+| `registry-hooks.js` | `RegOpenKeyExW`, `RegQueryValueExW` — RPC spoofs for `REG_SZ` / `REG_DWORD` |
+| `filesystem-hooks.js` | `CreateFileW/A`, `GetFileAttributesW/A`, `DeleteFileW/A` — logging + path blocking |
+| `process-token-hooks.js` | `IsUserAnAdmin`, `GetTokenInformation` elevation, `OpenProcess` |
+| `license-check-bypass.js` | System time freeze across Win32/CRT time APIs |
+| `dll-loading-hooks.js` | `LoadLibrary(W/A)`, `LoadLibraryEx`, `LdrLoadDll`, watched `GetProcAddress` |
+| `window-ui-hooks.js` | `FindWindow(W/A)`, `FindWindowEx`, `GetWindowText` — hide configured windows |
+| `clipboard-hooks.js` | Clipboard read/write logging, `CF_UNICODETEXT` override |
+| `dpapi-credential-hooks.js` | `CryptUnprotectData` / `CryptProtectData`, `CredReadW` / `CredEnumerateW` |
+| `system-info-spoofer.js` | Computer name, user name, volume label, serial number |
+| `service-scheduler-hooks.js` | `OpenSCManagerW`, `CreateService`, `OpenService`, `StartServiceW`, ... |
+| `dns-discovery-hooks.js` | `getaddrinfo`, `GetAddrInfoW`, `gethostbyname`, `DnsQuery_W/A/Ex` |
+| `process-enumeration-hooks.js` | Toolhelp32 process hiding via `Process32First/Next(W/A)` |
+
+```powershell
+frida -f target.exe --no-pause `
+  -l Windows-Application-Hooks/registry-hooks.js `
+  -l Windows-Application-Hooks/filesystem-hooks.js `
+  -l Windows-Application-Hooks/license-check-bypass.js
+```
+
+### Windows-Native-Network-Hooks
 
 The first non-mobile category. Ten standalone scripts covering native networking and anti-analysis.
 
@@ -393,9 +434,10 @@ cat Frida-Skill/SKILL.md
 | 17 | Dynamic-Loading | 4 | Android |
 | 18 | WebView-Manipulation | 3 | Android, iOS |
 | 19 | Linux-Native-Tools | 3 | Linux, Android |
-|   | **Mobile / Linux subtotal** | **646** | |
-| 20 | cpp/ native bypasses | 16 | Android |
-|   | **Script grand total** | **662** | |
+|   | **Mobile / Linux / Windows subtotal** | **646** | |
+| 20 | **Windows-Application-Hooks** | **12** | **Windows** |
+| 21 | cpp/ native bypasses | 16 | Android |
+|   | **Script grand total** | **674** | |
 | — | Reverse-Engineering-Tools | 0 (index `README.md`) | Cross |
 | — | Frida-Skill | 0 (skill `SKILL.md`) | Cross |
 
@@ -403,7 +445,7 @@ cat Frida-Skill/SKILL.md
 - Android: 555+ scripts (+16 native bypasses)
 - iOS: 120+ scripts
 - Cross-platform: 100+ scripts
-- Windows: 10 scripts
+- Windows: 22 scripts (10 native network + 12 application hooks)
 
 ---
 
@@ -488,6 +530,11 @@ frida -U -f com.example.app \
 frida -f target.exe --no-pause \
   -l Windows-Native-Network-Hooks/antidebug-api-bypass.js \
   -l Windows-Native-Network-Hooks/schannel-message-hooks.js
+
+# Windows: application hooks (registry + license time freeze)
+frida -f target.exe --no-pause \
+  -l Windows-Application-Hooks/registry-hooks.js \
+  -l Windows-Application-Hooks/license-check-bypass.js
 ```
 
 ### Save output
@@ -515,7 +562,8 @@ frida -U -f com.example.app -l script.js --no-pause > output.log 2>&1
 2. Specialized-App-Bypasses — real-world protections
 3. Hook-Native-Functions — JNI / native
 4. Windows-Native-Network-Hooks — SChannel / OpenSSL / anti-analysis
-5. cpp/ — defensive detection design + matching bypasses
+5. Windows-Application-Hooks — registry / license / DPAPI / process hiding
+6. cpp/ — defensive detection design + matching bypasses
 
 ---
 
