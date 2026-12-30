@@ -46,6 +46,7 @@ If two categories apply, load both — files are designed to compose.
 | Flutter / Dart, React Native / Hermes, Unity / IL2CPP / Mono, Cordova, Capacitor, Xamarin | `Hook-Cross-Platform-Runtimes` |
 | Play Integrity / SafetyNet / reCAPTCHA / Key Attestation / DroidGuard / Play Licensing | `Bypass-Play-Integrity-Attestation` |
 | Talsec / freeRASP / KMP / Flutter RASP / PairIP / Promon / Zimperium / DexGuard / packers | `Bypass-RASP-And-App-Shielding` |
+| JNIEnv table hooks / RegisterNatives / Stalker / syscall / backtrace / dlopen / regex tracers | `Trace-JNI-And-Stalker` |
 | AMSI / ETW / WinVerifyTrust / Defender / AppLocker / WDAC / firewall | `Windows-Security-Controls-Bypass` |
 | Win32 message loop / raw input / IME / window messages / dialogs / capture | `Windows-Input-and-GUI-Hooks` |
 | `ptrace` / `sysctl` / `/proc` / `IsDebuggerPresent` | `Bypass-Anti-Debug-Protections` |

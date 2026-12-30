@@ -1,7 +1,7 @@
 
 # Frida-Toolkit - Complete Frida Scripts Collection
 
-A comprehensive, well-organized collection of **840 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, Windows and Apple (iOS/macOS) desktop tracks, an AI skill, and a curated tool index.
+A comprehensive, well-organized collection of **860 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, Windows and Apple (iOS/macOS) desktop tracks, an AI skill, and a curated tool index.
 
 **Repository**: [github.com/ishanoshada/Frida-Toolkit](https://github.com/ishanoshada/Frida-Toolkit)
 
@@ -38,7 +38,7 @@ A comprehensive, well-organized collection of **840 Frida scripts** for mobile s
 
 ## Overview
 
-This collection contains **840 Frida scripts** organized into **27 functional categories** plus:
+This collection contains **860 Frida scripts** organized into **28 functional categories** plus:
 
 - a native anti-tamper library — [`cpp/`](./cpp/README.md)
 - a Windows / desktop network + anti-analysis track — [`Windows-Native-Network-Hooks/`](./Windows-Native-Network-Hooks/README.md)
@@ -53,8 +53,8 @@ Most scripts target Android and iOS; the Windows tracks cover native networking,
 
 ### Why this collection
 
-- 840 scripts across mobile + desktop security surfaces
-- 27 script categories + native anti-tamper + Windows and Apple tracks
+- 860 scripts across mobile + desktop security surfaces
+- 28 script categories + native anti-tamper + Windows and Apple tracks
 - Master unified hook aggregating 130+ scripts
 - Matching native detection library with per-module bypass scripts
 - Curated RE tool index (Ghidra, dnSpyEx, x64dbg, Frida, jadx, …)
@@ -96,6 +96,10 @@ Frida-Toolkit/
 │   ├── README.md
 │   ├── flutter-dart-method-channel.js
 │   ├── react-native-bridge-legacy.js
+├── Trace-JNI-And-Stalker/                     ←  20 scripts (JNIEnv table hooks, Stalker, backtrace, dlopen, regex tracers)
+│   ├── README.md
+│   ├── jni-register-natives-hooks.js
+│   ├── stalker-call-tracer.js
 ├── Specialized-App-Bypasses/                  ←  72 scripts
 ├── Intercept-Network-Traffic/                 ←  40 scripts
 ├── Intercept-Crypto-Operations/               ←  37 scripts
@@ -176,6 +180,7 @@ cd Bypass-RASP-And-App-Shielding/        # Talsec / freeRASP / PairIP / RASP SDK
 cd Intercept-Crypto-Operations/          # Crypto
 cd Hook-Android-System-Services/         # Android system services / managers
 cd Hook-Cross-Platform-Runtimes/         # Flutter / React Native / Unity / Cordova / Capacitor
+cd Trace-JNI-And-Stalker/                # JNIEnv hooks / Stalker / backtrace / dlopen tracing
 cd Windows-Native-Network-Hooks/         # Windows native network
 cd Windows-Application-Hooks/            # Windows app / OS hooks
 cd Windows-Security-Controls-Bypass/     # Windows security controls (AMSI / ETW / trust / Defender)
@@ -234,13 +239,14 @@ frida -U -f com.example.app -l https://raw.githubusercontent.com/Ishanoshada/Ult
 | Bypass-Anti-Debug-Protections | 24 | Debugger / ptrace detection | [README](./Bypass-Anti-Debug-Protections/README.md) |
 | Bypass-Biometric-Authentication | 13 | Fingerprint, Face, Touch ID | [README](./Bypass-Biometric-Authentication/README.md) |
 
-### Instrumentation & hooking (5)
+### Instrumentation & hooking (6)
 
 | Category | Scripts | Purpose | README |
 |----------|---------|---------|--------|
 | Hook-Java-Methods | 97 | Java method hooking | [README](./Hook-Java-Methods/README.md) |
 | **Hook-Android-System-Services** | **20** | Binder IPC, system managers, settings, clipboard, accounts, usage stats | [README](./Hook-Android-System-Services/README.md) |
 | **Hook-Cross-Platform-Runtimes** | **20** | Flutter/Dart, React Native/Hermes, Unity IL2CPP/Mono, Cordova, Capacitor, Xamarin, GoMobile | [README](./Hook-Cross-Platform-Runtimes/README.md) |
+| **Trace-JNI-And-Stalker** | **20** | JNIEnv table hooks, RegisterNatives, Stalker call/syscall/coverage, backtrace, dlopen/dlsym, regex tracers | [README](./Trace-JNI-And-Stalker/README.md) |
 | Hook-Native-Functions | 12 | Native C/C++ + JNI | [README](./Hook-Native-Functions/README.md) |
 | Dynamic-Loading | 4 | `dlopen`, framework injection | [README](./Dynamic-Loading/README.md) |
 
@@ -553,13 +559,14 @@ cat Frida-Skill/SKILL.md
 | 25 | **Hook-Cross-Platform-Runtimes** | **20** | **Android** |
 | 26 | **Bypass-Play-Integrity-Attestation** | **20** | **Android** |
 | 27 | **Bypass-RASP-And-App-Shielding** | **20** | **Android** |
-| 28 | cpp/ native bypasses | 17 (16 bypass + master-unified-hooks.js) | Android |
-|   | **Script grand total** | **840** | | |
+| 28 | **Trace-JNI-And-Stalker** | **20** | **Android, iOS** |
+| 29 | cpp/ native bypasses | 17 (16 bypass + master-unified-hooks.js) | Android |
+|   | **Script grand total** | **860** | | |
 | — | Reverse-Engineering-Tools | 0 (index `README.md`) | Cross |
 | — | Frida-Skill | 0 (skill `SKILL.md`) | Cross |
 
 ### Platform coverage
-- Android: 635+ scripts (+16 native bypasses)
+- Android: 655+ scripts (+16 native bypasses)
 - iOS: 165+ scripts
 - macOS: 4 dedicated scripts (+ shared Apple runtime hooks)
 - Cross-platform: 100+ scripts
@@ -678,6 +685,7 @@ frida -U -f com.example.app -l script.js --no-pause > output.log 2>&1
 5. Hook-Cross-Platform-Runtimes — Flutter, React Native, Unity, Cordova, Capacitor
 6. Bypass-Play-Integrity-Attestation — Play Integrity, SafetyNet, key attestation, DroidGuard
 7. Bypass-RASP-And-App-Shielding — Talsec / freeRASP / KMP / Flutter / PairIP / commercial RASP SDKs
+8. Trace-JNI-And-Stalker — JNIEnv table hooks, Stalker tracing, backtrace, dlopen/dlsym, regex tracers
 
 **Advanced**
 1. Bypass-SSL-Certificate-Pinning — OkHttp, TrustManager, network_security_config
