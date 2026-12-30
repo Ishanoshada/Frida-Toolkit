@@ -1,7 +1,7 @@
 
 # Frida-Toolkit - Complete Frida Scripts Collection
 
-A comprehensive, well-organized collection of **800 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, Windows and Apple (iOS/macOS) desktop tracks, an AI skill, and a curated tool index.
+A comprehensive, well-organized collection of **820 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, Windows and Apple (iOS/macOS) desktop tracks, an AI skill, and a curated tool index.
 
 **Repository**: [github.com/ishanoshada/Frida-Toolkit](https://github.com/ishanoshada/Frida-Toolkit)
 
@@ -38,7 +38,7 @@ A comprehensive, well-organized collection of **800 Frida scripts** for mobile s
 
 ## Overview
 
-This collection contains **800 Frida scripts** organized into **25 functional categories** plus:
+This collection contains **820 Frida scripts** organized into **26 functional categories** plus:
 
 - a native anti-tamper library — [`cpp/`](./cpp/README.md)
 - a Windows / desktop network + anti-analysis track — [`Windows-Native-Network-Hooks/`](./Windows-Native-Network-Hooks/README.md)
@@ -53,8 +53,8 @@ Most scripts target Android and iOS; the Windows tracks cover native networking,
 
 ### Why this collection
 
-- 800 scripts across mobile + desktop security surfaces
-- 25 script categories + native anti-tamper + Windows and Apple tracks
+- 820 scripts across mobile + desktop security surfaces
+- 26 script categories + native anti-tamper + Windows and Apple tracks
 - Master unified hook aggregating 130+ scripts
 - Matching native detection library with per-module bypass scripts
 - Curated RE tool index (Ghidra, dnSpyEx, x64dbg, Frida, jadx, …)
@@ -79,6 +79,10 @@ Frida-Toolkit/
 │
 ├── Bypass-SSL-Certificate-Pinning/            ← 140 scripts
 ├── Bypass-Root-Jailbreak-Detection/           ← 113 scripts
+├── Bypass-Play-Integrity-Attestation/         ←  20 scripts (Play Integrity, SafetyNet, Key Attestation, DroidGuard, ...)
+│   ├── README.md
+│   ├── play-integrity-manager-hooks.js
+│   ├── integrity-token-response-spoof.js
 ├── Hook-Java-Methods/                         ←  97 scripts
 ├── Hook-Android-System-Services/              ←  20 scripts (Binder, managers, settings, clipboard, accounts, ...)
 │   ├── README.md
@@ -163,6 +167,7 @@ frida -f target.exe --no-pause -l Windows-Application-Hooks/registry-hooks.js
 ```bash
 cd Bypass-SSL-Certificate-Pinning/       # SSL / TLS pinning
 cd Bypass-Root-Jailbreak-Detection/      # Root / jailbreak
+cd Bypass-Play-Integrity-Attestation/    # Play Integrity / SafetyNet / key attestation
 cd Intercept-Crypto-Operations/          # Crypto
 cd Hook-Android-System-Services/         # Android system services / managers
 cd Hook-Cross-Platform-Runtimes/         # Flutter / React Native / Unity / Cordova / Capacitor
@@ -213,12 +218,13 @@ frida -U -f com.example.app -l https://raw.githubusercontent.com/Ishanoshada/Ult
 
 ## Category Directory
 
-### Security bypass (4)
+### Security bypass (5)
 
 | Category | Scripts | Purpose | README |
 |----------|---------|---------|--------|
 | Bypass-SSL-Certificate-Pinning | 140 | SSL/TLS pinning bypass | [README](./Bypass-SSL-Certificate-Pinning/README.md) |
 | Bypass-Root-Jailbreak-Detection | 113 | Root / jailbreak / integrity | [README](./Bypass-Root-Jailbreak-Detection/README.md) |
+| **Bypass-Play-Integrity-Attestation** | **20** | Play Integrity, SafetyNet, reCAPTCHA, key attestation, DroidGuard, licensing | [README](./Bypass-Play-Integrity-Attestation/README.md) |
 | Bypass-Anti-Debug-Protections | 24 | Debugger / ptrace detection | [README](./Bypass-Anti-Debug-Protections/README.md) |
 | Bypass-Biometric-Authentication | 13 | Fingerprint, Face, Touch ID | [README](./Bypass-Biometric-Authentication/README.md) |
 
@@ -539,13 +545,14 @@ cat Frida-Skill/SKILL.md
 | 23 | **Windows-Input-and-GUI-Hooks** | **15** | **Windows** |
 | 24 | **Hook-Android-System-Services** | **20** | **Android** |
 | 25 | **Hook-Cross-Platform-Runtimes** | **20** | **Android** |
-| 26 | cpp/ native bypasses | 17 (16 bypass + master-unified-hooks.js) | Android |
-|   | **Script grand total** | **800** | | |
+| 26 | **Bypass-Play-Integrity-Attestation** | **20** | **Android** |
+| 27 | cpp/ native bypasses | 17 (16 bypass + master-unified-hooks.js) | Android |
+|   | **Script grand total** | **820** | | |
 | — | Reverse-Engineering-Tools | 0 (index `README.md`) | Cross |
 | — | Frida-Skill | 0 (skill `SKILL.md`) | Cross |
 
 ### Platform coverage
-- Android: 595+ scripts (+16 native bypasses)
+- Android: 615+ scripts (+16 native bypasses)
 - iOS: 165+ scripts
 - macOS: 4 dedicated scripts (+ shared Apple runtime hooks)
 - Cross-platform: 100+ scripts
@@ -662,6 +669,7 @@ frida -U -f com.example.app -l script.js --no-pause > output.log 2>&1
 3. Intercept-Crypto-Operations — AES / RSA hooks
 4. Hook-Android-System-Services — framework managers, Binder, settings, accounts
 5. Hook-Cross-Platform-Runtimes — Flutter, React Native, Unity, Cordova, Capacitor
+6. Bypass-Play-Integrity-Attestation — Play Integrity, SafetyNet, key attestation, DroidGuard
 
 **Advanced**
 1. Bypass-SSL-Certificate-Pinning — OkHttp, TrustManager, network_security_config
