@@ -1,7 +1,7 @@
 
 # Frida-Toolkit - Complete Frida Scripts Collection
 
-A comprehensive, well-organized collection of **729 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, Windows and Apple (iOS/macOS) desktop tracks, an AI skill, and a curated tool index.
+A comprehensive, well-organized collection of **760 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, Windows and Apple (iOS/macOS) desktop tracks, an AI skill, and a curated tool index.
 
 **Repository**: [github.com/ishanoshada/Frida-Toolkit](https://github.com/ishanoshada/Frida-Toolkit)
 
@@ -38,21 +38,23 @@ A comprehensive, well-organized collection of **729 Frida scripts** for mobile s
 
 ## Overview
 
-This collection contains **729 Frida scripts** organized into **21 functional categories** plus:
+This collection contains **760 Frida scripts** organized into **23 functional categories** plus:
 
 - a native anti-tamper library — [`cpp/`](./cpp/README.md)
 - a Windows / desktop network + anti-analysis track — [`Windows-Native-Network-Hooks/`](./Windows-Native-Network-Hooks/README.md)
 - a Windows / desktop application hooks track — [`Windows-Application-Hooks/`](./Windows-Application-Hooks/README.md)
+- a Windows security-controls bypass track — [`Windows-Security-Controls-Bypass/`](./Windows-Security-Controls-Bypass/README.md)
+- a Windows input / GUI hooks track — [`Windows-Input-and-GUI-Hooks/`](./Windows-Input-and-GUI-Hooks/README.md)
 - an Apple (iOS + macOS) runtime, crypto, and bypass track — [`macOS-iOS-Hooks/`](./macOS-iOS-Hooks/README.md)
 - a **curated reverse-engineering tool index** — [`Reverse-Engineering-Tools/`](./Reverse-Engineering-Tools/README.md)
 - an **AI skill for authoring Frida hooks** — [`Frida-Skill/`](./Frida-Skill/SKILL.md)
 
-Most scripts target Android and iOS; the Windows track is the first non-mobile category.
+Most scripts target Android and iOS; the Windows tracks cover native networking, application hooks, security controls, and input/GUI hooks.
 
 ### Why this collection
 
-- 729 scripts across mobile + desktop security surfaces
-- 21 script categories + native anti-tamper + Windows and Apple tracks
+- 760 scripts across mobile + desktop security surfaces
+- 23 script categories + native anti-tamper + Windows and Apple tracks
 - Master unified hook aggregating 130+ scripts
 - Matching native detection library with per-module bypass scripts
 - Curated RE tool index (Ghidra, dnSpyEx, x64dbg, Frida, jadx, …)
@@ -104,6 +106,16 @@ Frida-Toolkit/
 │   ├── registry-hooks.js
 │   ├── license-check-bypass.js
 │
+├── Windows-Security-Controls-Bypass/          ←  15 scripts (AMSI, ETW, WinVerifyTrust, Defender, AppLocker, ...)
+│   ├── README.md
+│   ├── amsi-provider-bypass.js
+│   ├── wintrust-signature-bypass.js
+│
+├── Windows-Input-and-GUI-Hooks/               ←  15 scripts (message loop, raw input, IME, windows, capture, ...)
+│   ├── README.md
+│   ├── message-loop-hooks.js
+│   ├── raw-input-hooks.js
+│
 ├── macOS-iOS-Hooks/                           ←  45 scripts (ObjC runtime, UIKit/AppKit, CommonCrypto, Keychain, SecTrust, bypasses, tracing, ...)
 │   ├── README.md
 │   ├── find-app-classes-methods.js
@@ -146,6 +158,8 @@ cd Bypass-Root-Jailbreak-Detection/      # Root / jailbreak
 cd Intercept-Crypto-Operations/          # Crypto
 cd Windows-Native-Network-Hooks/         # Windows native network
 cd Windows-Application-Hooks/            # Windows app / OS hooks
+cd Windows-Security-Controls-Bypass/     # Windows security controls (AMSI / ETW / trust / Defender)
+cd Windows-Input-and-GUI-Hooks/          # Windows input / GUI hooks
 cd macOS-iOS-Hooks/                      # Apple iOS / macOS hooks
 cd Reverse-Engineering-Tools/            # Tool index
 ```
@@ -238,18 +252,20 @@ frida -U -f com.example.app -l https://raw.githubusercontent.com/Ishanoshada/Ult
 | WebView-Manipulation | 3 | WebView / JS bridge | [README](./WebView-Manipulation/README.md) |
 | Testing-Templates | 8 | CTF / reference | [README](./Testing-Templates/README.md) |
 
-### Windows (2)
+### Windows (4)
 
 | Category | Scripts | Purpose | README |
 |----------|---------|---------|--------|
 | **Windows-Native-Network-Hooks** | 20 | SChannel, OpenSSL, Winsock, WinHTTP, WinINet, WebSocket, pipes, anti-analysis, AMSI/ETW | [README](./Windows-Native-Network-Hooks/README.md) |
 | **Windows-Application-Hooks** | 12 | Registry, file system, tokens, license, UI, DPAPI, DNS | [README](./Windows-Application-Hooks/README.md) |
+| **Windows-Security-Controls-Bypass** | 15 | AMSI, ETW, WinVerifyTrust, MOTW, AppLocker, WDAC, Defender, firewall | [README](./Windows-Security-Controls-Bypass/README.md) |
+| **Windows-Input-and-GUI-Hooks** | 15 | Message loop, raw input, IME, cursor, dialogs, window state, screen capture | [README](./Windows-Input-and-GUI-Hooks/README.md) |
 
 ---
 
 ## Windows / Desktop Tracks
 
-Two categories cover non-mobile targets: **Windows-Native-Network-Hooks** (native networking + anti-analysis) and **Windows-Application-Hooks** (application/OS surfaces).
+Four categories cover non-mobile targets: **Windows-Native-Network-Hooks** (native networking + anti-analysis), **Windows-Application-Hooks** (application/OS surfaces), **Windows-Security-Controls-Bypass** (userland security-control hooks), and **Windows-Input-and-GUI-Hooks** (desktop input + UI hooks).
 
 ### Windows-Application-Hooks
 
@@ -275,6 +291,57 @@ frida -f target.exe --no-pause `
   -l Windows-Application-Hooks/registry-hooks.js `
   -l Windows-Application-Hooks/filesystem-hooks.js `
   -l Windows-Application-Hooks/license-check-bypass.js
+```
+
+### Windows-Security-Controls-Bypass
+
+Fifteen standalone scripts covering userland security controls. Full details: [`Windows-Security-Controls-Bypass/README.md`](./Windows-Security-Controls-Bypass/README.md).
+
+| File | Covers |
+|------|--------|
+| `amsi-provider-bypass.js` | `AmsiInitialize`, `AmsiOpenSession`, `AmsiScanBuffer`, `AmsiScanString`, `AmsiNotifyOperation` → `AMSI_RESULT_CLEAN` / `S_OK` |
+| `etw-provider-suppression.js` | `ntdll` `EtwEventWrite*`, `NtTraceEvent`, `NtTraceControl`; `advapi32` `EventWrite*` stubs |
+| `eventlog-write-suppression.js` | `ReportEventW/A` stubbed to TRUE — suppresses Event Log writes |
+| `wer-crash-report-suppression.js` | `wer.dll` `WerReportSubmit` stubbed to S_OK; logs `WerReportCreate` |
+| `wintrust-signature-bypass.js` | `WinVerifyTrust`, `WinVerifyTrustEx` rewritten to `S_OK` |
+| `mark-of-the-web-bypass.js` | Blocks `CreateFileW/A` opens of `:Zone.Identifier` alternate data streams |
+| `smart-screen-zone-bypass.js` | Injects `SEE_MASK_NOZONECHECKS` into `SHELLEXECUTEINFO` in `ShellExecuteExW/A` |
+| `applocker-srp-hooks.js` | `SdbInitDatabaseEx`, `SdbQueryApphelp`, `SaferiSearchMatchingHashRules` |
+| `wdac-code-integrity-spoof.js` | `NtQuerySystemInformation(SystemCodeIntegrityInformation)` options cleared |
+| `powershell-policy-spoofer.js` | Registry `ExecutionPolicy` reads return `"Bypass"` |
+| `defender-policy-spoofer.js` | `RegQueryValueExW` / `RegGetValueW` for Defender policy DWORDs |
+| `av-service-masking.js` | `OpenService` hidden; `QueryServiceStatus(Ex)` reports STOPPED for AV/EDR services |
+| `firewall-status-spoofer.js` | Registry `EnableFirewall` / firewall policy values spoofed |
+| `credential-guard-probe-spoof.js` | `NtQuerySystemInformation` classes `0xA5` / `0xA3` zeroed |
+| `appcontainer-capability-bypass.js` | `CheckTokenCapability`, `CheckTokenMembership`, `AccessCheck` forced true |
+
+### Windows-Input-and-GUI-Hooks
+
+Fifteen standalone scripts covering desktop input and GUI surfaces. Full details: [`Windows-Input-and-GUI-Hooks/README.md`](./Windows-Input-and-GUI-Hooks/README.md).
+
+| File | Covers |
+|------|--------|
+| `message-loop-hooks.js` | `GetMessageW/A`, `PeekMessageW/A` — decodes `MSG` keyboard / mouse / hotkey messages |
+| `keyboard-state-hooks.js` | `GetKeyboardState`, `SetKeyboardState`, `GetKeyNameTextW/A` |
+| `raw-input-hooks.js` | `GetRawInputData`, `GetRawInputBuffer`, `RegisterRawInputDevices` |
+| `keyboard-layout-hooks.js` | `GetKeyboardLayout`, `GetKeyboardLayoutNameW`, `LoadKeyboardLayoutW`, `ActivateKeyboardLayout` |
+| `cursor-pos-hooks.js` | `GetCursorPos`, `GetPhysicalCursorPos`, `SetCursorPos`, `GetCursorInfo`, `ClipCursor` + RPC override |
+| `input-injection-hooks.js` | `SendInput`, `keybd_event`, `mouse_event`, `BlockInput` — logs synthetic input |
+| `ime-input-hooks.js` | `ImmGetContext`, `ImmGetCompositionStringW`, `ImmSetCompositionStringW`, `ImmNotifyIME` |
+| `touch-pen-input-hooks.js` | `GetTouchInputInfo`, `GetPointerInfo`, `GetPointerType`, `RegisterTouchWindow` |
+| `foreground-window-hooks.js` | `GetForegroundWindow`, `GetActiveWindow`, `SetForegroundWindow`, `GetGUIThreadInfo` |
+| `window-message-hooks.js` | `SendMessageW/A`, `PostMessageW/A`, `SendMessageTimeoutW/A`, `PostThreadMessageW/A` |
+| `window-creation-hooks.js` | `CreateWindowExW/A`, `RegisterClassExW/A`, `DestroyWindow` |
+| `messagebox-hooks.js` | `MessageBoxW/A`, `MessageBoxIndirectW/A`, `TaskDialogIndirect` — log + RPC auto-answer |
+| `window-state-hooks.js` | `IsWindowVisible`, `IsIconic`, `IsZoomed`, `ShowWindow`, `SetWindowPos`; RPC hide |
+| `hook-procedure-hooks.js` | `SetWindowsHookExW/A`, `UnhookWindowsHookEx` — logs / blocks hook types |
+| `screen-capture-hooks.js` | `PrintWindow`, `GetWindowDC`, `BitBlt`, `StretchBlt` — logs / optionally blocks capture |
+
+```powershell
+frida -f target.exe --no-pause `
+  -l Windows-Security-Controls-Bypass/amsi-provider-bypass.js `
+  -l Windows-Security-Controls-Bypass/etw-provider-suppression.js `
+  -l Windows-Input-and-GUI-Hooks/message-loop-hooks.js
 ```
 
 ### Windows-Native-Network-Hooks
@@ -454,10 +521,12 @@ cat Frida-Skill/SKILL.md
 | 18 | WebView-Manipulation | 3 | Android, iOS |
 | 19 | Linux-Native-Tools | 3 | Linux, Android |
 | 20 | **macOS-iOS-Hooks** | **45** | **iOS, macOS** |
-|   | **Mobile / Linux / Windows / Apple subtotal** | **701** | |
+|   | **Mobile / Linux / Windows / Apple subtotal** | **701** | | |
 | 21 | **Windows-Application-Hooks** | **12** | **Windows** |
-| 22 | cpp/ native bypasses | 16 | Android |
-|   | **Script grand total** | **729** | |
+| 22 | **Windows-Security-Controls-Bypass** | **15** | **Windows** |
+| 23 | **Windows-Input-and-GUI-Hooks** | **15** | **Windows** |
+| 24 | cpp/ native bypasses | 17 (16 bypass + master-unified-hooks.js) | Android |
+|   | **Script grand total** | **760** | | |
 | — | Reverse-Engineering-Tools | 0 (index `README.md`) | Cross |
 | — | Frida-Skill | 0 (skill `SKILL.md`) | Cross |
 
@@ -466,7 +535,7 @@ cat Frida-Skill/SKILL.md
 - iOS: 165+ scripts
 - macOS: 4 dedicated scripts (+ shared Apple runtime hooks)
 - Cross-platform: 100+ scripts
-- Windows: 32 scripts (20 native network + 12 application hooks)
+- Windows: 62 scripts (20 native network + 12 application hooks + 15 security controls + 15 input/GUI hooks)
 
 ---
 
@@ -584,8 +653,10 @@ frida -U -f com.example.app -l script.js --no-pause > output.log 2>&1
 3. Hook-Native-Functions — JNI / native
 4. Windows-Native-Network-Hooks - SChannel / OpenSSL / anti-analysis
 5. Windows-Application-Hooks - registry / license / DPAPI / process hiding
-6. macOS-iOS-Hooks - ObjC runtime, crypto interception, Keychain / SecTrust
-7. cpp/ - defensive detection design + matching bypasses
+6. Windows-Security-Controls-Bypass - AMSI, ETW, trust, Defender, AppLocker, WDAC
+7. Windows-Input-and-GUI-Hooks - message loop, input, windows, prompts, capture
+8. macOS-iOS-Hooks - ObjC runtime, crypto interception, Keychain / SecTrust
+9. cpp/ - defensive detection design + matching bypasses
 
 ---
 
