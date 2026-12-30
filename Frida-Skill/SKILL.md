@@ -42,6 +42,7 @@ If two categories apply, load both — files are designed to compose.
 | CommonCrypto / CryptoKit / bundled OpenSSL | `Intercept-Crypto-Operations` |
 | Windows SChannel / BCrypt / Winsock / WinHTTP | `Windows-Native-Network-Hooks` |
 | Windows registry / tokens / license / DPAPI / service / DNS | `Windows-Application-Hooks` |
+| Android system services / Binder / Settings / accounts / clipboard | `Hook-Android-System-Services` |
 | AMSI / ETW / WinVerifyTrust / Defender / AppLocker / WDAC / firewall | `Windows-Security-Controls-Bypass` |
 | Win32 message loop / raw input / IME / window messages / dialogs / capture | `Windows-Input-and-GUI-Hooks` |
 | `ptrace` / `sysctl` / `/proc` / `IsDebuggerPresent` | `Bypass-Anti-Debug-Protections` |
