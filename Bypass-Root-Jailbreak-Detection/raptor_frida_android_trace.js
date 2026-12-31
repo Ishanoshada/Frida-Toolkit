@@ -9,7 +9,7 @@
 *
 * Frida.re JS script to trace arbitrary Java Methods and
 * Module functions for debugging and reverse engineering.
-* See https: * for further information on this powerful tool.
+* See https://frida.re for further information on this powerful tool.
 *
 * "We want to help others achieve interop through reverse
 * engineering" -- @oleavr
@@ -21,7 +21,7 @@
 * # frida -U -f com.target.app -l raptor_frida_android_trace.js --no-pause
 *
 * Get the latest version at:
-* https: */
+* https://github.com/ceramicraft/frida-ios-enum */
 function trace(pattern)
 {
 var type = (pattern.toString().indexOf("!") === -1) ? "java" : "module";
@@ -38,7 +38,8 @@ Java.enumerateLoadedClasses({
 onMatch: function(aClass) {
 if (aClass.match(pattern)) {
 found = true;
-var className = aClass.match(/[L](.*);/)[1].replace(/\					traceClass(className);
+var className = aClass.match(/[L](.*);/)[1].replace(/\//g, '.');
+traceClass(className);
 }
 },
 onComplete: function() {}

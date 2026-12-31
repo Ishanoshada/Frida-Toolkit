@@ -88,7 +88,8 @@ console.log('[!] No memory ranges found in Flutter library. This is either a Fri
 }
 else
 {
-console.log('[!] ssl_verify_peer_cert not found. Please open an issue at https:                }
+console.log('[!] ssl_verify_peer_cert not found. Please open an issue at https://github.com/Impact-I/reFlutter/issues');
+}
 }
 else
 {

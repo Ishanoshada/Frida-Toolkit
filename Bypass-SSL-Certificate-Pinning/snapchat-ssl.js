@@ -10,7 +10,8 @@ resolve(module);
 });
 }
 function spoofSignature() {
-const originalSignature = "<ORIGINAL_APK_SIGNATURE>"     Java.perform(() => {
+const originalSignature = "<ORIGINAL_APK_SIGNATURE>";
+    Java.perform(() => {
 const PackageManager = Java.use("android.app.ApplicationPackageManager");
 const Signature = Java.use("android.content.pm.Signature");
 const ActivityThread = Java.use('android.app.ActivityThread');

@@ -117,7 +117,8 @@ console.log("")
 console.warn("-----------------------------------")
 console.warn("|ATS (App Transport Security) è®¾ç½®|")
 console.warn("-----------------------------------")
-console.warn("å‚è€ƒèµ„æ–™: https:    var dictKeys = ObjC.classes.NSBundle.mainBundle().infoDictionary().allKeys();
+console.warn("参考资料: https://developer.apple.com/documentation/bundleresources/information_property_list");
+var dictKeys = ObjC.classes.NSBundle.mainBundle().infoDictionary().allKeys();
 if (dictKeys.containsObject_("NSAppTransportSecurity")) {
 var atsDictKeys = ObjC.classes.NSBundle.mainBundle().infoDictionary().objectForKey_("NSAppTransportSecurity").allKeys();
 for (var i = 0; i < atsDictKeys.count(); i++) {
@@ -167,7 +168,8 @@ console.log("")
 console.warn("-----------------------------------")
 console.warn("|           æ•æ„Ÿæƒé™æ£€æµ‹          |")
 console.warn("-----------------------------------")
-console.warn("å‚è€ƒèµ„æ–™: https:    var dictKeys = ObjC.classes.NSBundle.mainBundle().infoDictionary().allKeys();
+console.warn("参考资料: https://developer.apple.com/documentation/bundleresources/information_property_list");
+var dictKeys = ObjC.classes.NSBundle.mainBundle().infoDictionary().allKeys();
 var permissionListArray = ["NSBluetoothAlwaysUsageDescription", "NSBluetoothPeripheralUsageDescription", "NSCalendarsUsageDescription", "NSRemindersUsageDescription", "NSCameraUsageDescription", "NSMicrophoneUsageDescription", "NSContactsUsageDescription", "NSFaceIDUsageDescription", "NSDesktopFolderUsageDescription", "NSDocumentsFolderUsageDescription", "NSDownloadsFolderUsageDescription", "NSNetworkVolumesUsageDescription", "NSRemovableVolumesUsageDescription", "NSFileProviderPresenceUsageDescription", "NSFileProviderDomainUsageDescription", "NSHealthClinicalHealthRecordsShareUsageDescription", "NSHealthShareUsageDescription", "NSHealthUpdateUsageDescription", "NSHealthRequiredReadAuthorizationTypeIdentifiers", "NSHomeKitUsageDescription", "NSLocationAlwaysAndWhenInUseUsageDescription", "NSLocationUsageDescription", "NSLocationWhenInUseUsageDescription", "NSLocationAlwaysUsageDescription", "NSAppleMusicUsageDescription", "NSMotionUsageDescription", "NFCReaderUsageDescription", "NSPhotoLibraryAddUsageDescription", "NSPhotoLibraryUsageDescription", "NSAppleScriptEnabled", "NSAppleEventsUsageDescription", "NSSiriUsageDescription", "NSSpeechRecognitionUsageDescription", "NSVideoSubscriberAccountUsageDescription", "UIRequiresPersistentWiFi"]
 var permissionListNameDict = {
 "NSBluetoothAlwaysUsageDescription": "èŽ·å–è“ç‰™æƒé™",

@@ -1,6 +1,6 @@
 ﻿/**
 A Frida script that disables Flutter's TLS verification
-Modified version to of   https:
+Modified version of https://github.com/Impact-I/reFlutter/issues
 to Support Windows Application
 */
 var config = {
@@ -57,7 +57,8 @@ console.log(`[!] Flutter library found, but ssl_verify_peer_cert could not be fo
 }
 else
 {
-console.log('[!] ssl_verify_peer_cert not found. Please open an issue at https:        }
+console.log('[!] ssl_verify_peer_cert not found. Please open an issue at https://github.com/Impact-I/reFlutter/issues');
+}
 }
 }
 function findAndPatch(ranges, patterns, thumb) {

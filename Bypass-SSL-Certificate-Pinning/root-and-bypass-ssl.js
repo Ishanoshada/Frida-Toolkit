@@ -6,7 +6,7 @@ or
 $ frida --codeshare masbog/frida-android-unpinning-ssl
 $ [Samsung GT-I9500::it.app.mobile]-> %resume
 TODO: bypass kony android application
-original source code from: https:   
+original source code from: https://github.com/masbog/frida-android-unpinning-ssl
 */
 setTimeout(function() {
 Java.perform(function() {
@@ -260,7 +260,8 @@ if (fallback) {
 if (m.enumerateRanges('r-x').length == 0) {
 console.log('[!] No memory ranges found in Flutter library. This is either a Frida bug, or the application is using some kind of RASP.');
 } else {
-console.log('[!] ssl_verify_peer_cert not found. Please open an issue at https:                        }
+console.log('[!] ssl_verify_peer_cert not found. Please open an issue at https://github.com/Impact-I/reFlutter/issues');
+}
 } else {
 console.log('[!] ssl_verify_peer_cert not found. Trying again...');
 }

@@ -14,7 +14,8 @@ var SSLContext = Java.use("javax.net.ssl.SSLContext");
 console.log("[+] Loading our CA...")
 var cf = CertificateFactory.getInstance("X.509");
 try {
-var fiddlerUrl = URL.$new("http:            var connection = fiddlerUrl.openConnection();
+var fiddlerUrl = URL.$new("http://localhost:8888/");
+var connection = fiddlerUrl.openConnection();
 }
 catch(err) {
 console.log("[o] " + err);

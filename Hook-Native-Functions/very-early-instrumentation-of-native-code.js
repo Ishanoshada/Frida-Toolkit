@@ -19,7 +19,9 @@ prelink_image = symb[sym].address
 if(prelink_image != null)
 {
 Interceptor.attach(prelink_image, function() {
-var x2_load_bias = parseInt(this.context.x2.toString(), "16");                     var thumb = 0                     var _init_offset = 0x15a8 + thumb
+var x2_load_bias = parseInt(this.context.x2.toString(), "16");
+var thumb = 0;
+var _init_offset = 0x15a8 + thumb;
 var _init = x2_load_bias + _init_offset; 
 Interceptor.attach(ptr(_init), {
 onEnter: function(args){

@@ -14,7 +14,7 @@ These scripts provide utilities for Linux-specific operations, system tool integ
 - **Process Monitoring**: Linux process and system analysis
 
 ## Scripts Included (3 total)
-- `python-cli-tool-boilerplate.js` - Python CLI tool template
+- `python-cli-tool-boilerplate.py` - Python CLI tool template
 - QSECom utility scripts
 - Linux system analysis utilities
 
@@ -23,7 +23,7 @@ These scripts provide utilities for Linux-specific operations, system tool integ
 ### Python CLI Tool Integration
 ```bash
 # Hook Python CLI tools
-frida -U -f python-process -l python-cli-tool-boilerplate.js --no-pause
+frida -U -f python-process -l python-cli-tool-boilerplate.py --no-pause
 ```
 
 ### System Analysis

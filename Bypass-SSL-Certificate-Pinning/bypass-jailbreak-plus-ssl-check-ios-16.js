@@ -124,7 +124,11 @@ const jailbreakPaths = [
 "/Applications/RockApp.app",
 "/Applications/SBSettings.app",
 "/Applications/Sileo.app",
-"activator:        "cydia:        "filza:        "sileo:        "/var/db/timezone/icutz",
+"activator://",
+"cydia://",
+"filza://",
+"sileo://",
+"/var/db/timezone/icutz",
 "/var/db/timezone/icutz/icutz44l.dat"
 ];
 const canOpenURL = [

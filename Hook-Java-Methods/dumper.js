@@ -24,4 +24,3 @@ console.log('Erro ao hookear a classe: ' + e);
 console.log('Erro ao listar classes: ' + e);
 }
 });
-eshare-scripts QQGroup: 143824179 .

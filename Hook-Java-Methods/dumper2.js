@@ -9,7 +9,16 @@ PackageManager.hasSystemFeature.overload('java.lang.String', 'int').implementati
 console.log("Feature verificada: " + feature + ", VersÃ£o: " + version);
 return this.hasSystemFeature(feature, version);
 };
-});
+try {
+var build = Java.use('android.os.Build');
+var imei = '356938035643809';
+var android_id = '9774d56d682e549c';
+var line1Number = '+15555550100';
+var subscriberId = '310260000000000';
+var deviceId = '356938035643809';
+var macAddress = '02:00:00:00:00:00';
+var ssid = 'TestWifi';
+var bssid = '02:00:00:00:00:01';
 build.PRODUCT.value = 'o1quew';
 build.HARDWARE.value = 'exynos2100';
 build.FINGERPRINT.value = 'samsung/o1quew/o1q:12/SP1A.210812.016/G991BXXU3AVH1:user/release-keys';
@@ -124,20 +133,26 @@ return bssid;
 };
 var contentResolver = Java.use('android.content.ContentResolver');
 contentResolver.query.overload('android.net.Uri', '[Ljava.lang.String;', 'android.os.Bundle', 'android.os.CancellationSignal').implementation = function(uri, str, bundle, sig) {
-if (uri.toString() == 'content:                console.log('[+] [Chamado] contentResolver.query("content:                return null;
-} else {
+if (uri.toString() == 'content://') {
+                console.log('[+] [Chamado] contentResolver.query("' + uri.toString() + '")');
+                return null;
+            } else {
 return this.query(uri, str, bundle, sig);
 }
 };
 contentResolver.query.overload('android.net.Uri', '[Ljava.lang.String;', 'java.lang.String', '[Ljava.lang.String;', 'java.lang.String').implementation = function(uri, astr, bstr, cstr, dstr) {
-if (uri.toString() == 'content:                console.log('[+] [Chamado] contentResolver.query("content:                return null;
-} else {
+if (uri.toString() == 'content://') {
+                console.log('[+] [Chamado] contentResolver.query("' + uri.toString() + '")');
+                return null;
+            } else {
 return this.query(uri, astr, bstr, cstr, dstr);
 }
 };
 contentResolver.query.overload('android.net.Uri', '[Ljava.lang.String;', 'java.lang.String', '[Ljava.lang.String;', 'java.lang.String', 'android.os.CancellationSignal').implementation = function(uri, astr, bstr, cstr, sig) {
-if (uri.toString() == 'content:                console.log('[+] [Chamado] contentResolver.query("content:                return null;
-} else {
+if (uri.toString() == 'content://') {
+                console.log('[+] [Chamado] contentResolver.query("' + uri.toString() + '")');
+                return null;
+            } else {
 return this.query(uri, astr, bstr, cstr, sig);
 }
 };

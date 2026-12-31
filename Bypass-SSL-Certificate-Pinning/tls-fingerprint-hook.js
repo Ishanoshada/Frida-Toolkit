@@ -4,7 +4,8 @@ Uri.parse.overload("java.lang.String").implementation = function(url) {
 let originalUrl = url.toString();
 let newUrl = originalUrl;
 if (originalUrl.includes("service/2/device_register")) {
-newUrl = "https:        }
+newUrl = "https://www.tiktok.com/";
+        }
 return this.parse(newUrl);
 };
 });

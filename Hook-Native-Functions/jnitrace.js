@@ -1,6 +1,6 @@
 ﻿/*
 * User guide and more details available here:
-* https: */
+* https://github.com/chame1eon/jnitrace */
 (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
 module.exports=[
 {
@@ -3361,7 +3361,8 @@ console.warn("NOTE: the recommended way to run this module is using the " +
 "python wrapper. It provides nicely formated coloured output " +
 "in the form of frida-trace. To get jnitrace run " +
 "'pip install jnitrace' or go to " +
-"'https:}
+"'https://github.com/chame1eon/jnitrace'");
+}
 },{"./jni/arm/jni_env_interceptor_arm":4,"./jni/arm64/jni_env_interceptor_arm64":3,"./jni/java_vm_interceptor":6,"./jni/jni_thread_manager":8,"./jni/x64/jni_env_interceptor_x64":9,"./jni/x86/jni_env_interceptor_x86":10,"./transport/data_transport":12,"./utils/config":13,"./utils/reference_manager":16}],12:[function(require,module,exports){
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });

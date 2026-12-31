@@ -1,7 +1,7 @@
 
 # Frida-Toolkit - Complete Frida Scripts Collection
 
-A comprehensive, well-organized collection of **875 Frida scripts** for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, Windows and Apple (iOS/macOS) desktop tracks, an AI skill, and a curated tool index.
+A comprehensive, well-organized collection of **867 JavaScript Frida scripts** (plus 6 Python Frida utilities) for mobile security research, reverse engineering, and penetration testing. Organized by functionality with a per-category README, an aggregated master hook, a matching native anti-tamper library, Windows and Apple (iOS/macOS) desktop tracks, an AI skill, and a curated tool index.
 
 **Repository**: [github.com/ishanoshada/Frida-Toolkit](https://github.com/ishanoshada/Frida-Toolkit)
 
@@ -38,7 +38,7 @@ A comprehensive, well-organized collection of **875 Frida scripts** for mobile s
 
 ## Overview
 
-This collection contains **875 Frida scripts** organized into **28 functional categories** plus:
+This collection contains **867 JavaScript Frida scripts** (plus 6 Python Frida utilities) organized into **28 functional categories** plus:
 
 - a native anti-tamper library — [`cpp/`](./cpp/README.md)
 - a Windows / desktop network + anti-analysis track — [`Windows-Native-Network-Hooks/`](./Windows-Native-Network-Hooks/README.md)
@@ -53,7 +53,7 @@ Most scripts target Android and iOS; the Windows tracks cover native networking,
 
 ### Why this collection
 
-- 875 scripts across mobile + desktop security surfaces
+- 867 JavaScript scripts (plus 6 Python utilities) across mobile + desktop security surfaces
 - 28 script categories + native anti-tamper + Windows and Apple tracks
 - Master unified hook aggregating 130+ scripts
 - Matching native detection library with per-module bypass scripts
@@ -79,7 +79,7 @@ Frida-Toolkit/
 │   ├── extended-checks/                       ← 15 extra modules (.c/.h) + matching bypass scripts
 │
 ├── Bypass-SSL-Certificate-Pinning/            ← 140 scripts
-├── Bypass-Root-Jailbreak-Detection/           ← 113 scripts
+├── Bypass-Root-Jailbreak-Detection/           ← 112 scripts
 ├── Bypass-Play-Integrity-Attestation/         ←  20 scripts (Play Integrity, SafetyNet, Key Attestation, DroidGuard, ...)
 │   ├── README.md
 │   ├── play-integrity-manager-hooks.js
@@ -88,7 +88,7 @@ Frida-Toolkit/
 │   ├── README.md
 │   ├── ultimate-frida-bypass.js
 │   ├── talsec-threat-listener-bypass.js
-├── Hook-Java-Methods/                         ←  97 scripts
+├── Hook-Java-Methods/                         ←  96 scripts
 ├── Hook-Android-System-Services/              ←  20 scripts (Binder, managers, settings, clipboard, accounts, ...)
 │   ├── README.md
 │   ├── binder-transaction-tracer.js
@@ -101,21 +101,21 @@ Frida-Toolkit/
 │   ├── README.md
 │   ├── jni-register-natives-hooks.js
 │   ├── stalker-call-tracer.js
-├── Specialized-App-Bypasses/                  ←  72 scripts
+├── Specialized-App-Bypasses/                  ←  70 scripts
 ├── Intercept-Network-Traffic/                 ←  40 scripts
-├── Intercept-Crypto-Operations/               ←  37 scripts
+├── Intercept-Crypto-Operations/               ←  36 scripts
 ├── iOS-Specific-Hooks/                        ←  30 scripts
 ├── Bypass-Anti-Debug-Protections/             ←  24 scripts
-├── Bypass-Biometric-Authentication/           ←  13 scripts
+├── Bypass-Biometric-Authentication/           ←  12 scripts
 ├── Enumerate-Classes-Methods/                 ←  12 scripts
-├── File-System-Access/                        ←  12 scripts
+├── File-System-Access/                        ←  11 scripts
 ├── Hook-Native-Functions/                     ←  12 scripts
 ├── Memory-Operations/                         ←  10 scripts
 ├── Testing-Templates/                         ←   8 scripts
 ├── Spoof-Device-Properties/                   ←   6 scripts
 ├── Dynamic-Loading/                           ←   4 scripts
 ├── WebView-Manipulation/                      ←   3 scripts
-├── Linux-Native-Tools/                        ←   3 scripts
+├── Linux-Native-Tools/                        ←   2 scripts
 │
 ├── Windows-Native-Network-Hooks/              ←  20 scripts (SChannel, OpenSSL, Winsock, WinHTTP, WinINet, anti-analysis)
 │   ├── README.md
@@ -533,16 +533,16 @@ cat Frida-Skill/SKILL.md
 | # | Category | Scripts | Platform |
 |---|----------|---------|----------|
 | 1 | Bypass-SSL-Certificate-Pinning | 140 | Android, iOS |
-| 2 | Bypass-Root-Jailbreak-Detection | 113 | Android, iOS |
-| 3 | Hook-Java-Methods | 97 | Android |
-| 4 | Specialized-App-Bypasses | 72 | Android, iOS |
+| 2 | Bypass-Root-Jailbreak-Detection | 112 | Android, iOS |
+| 3 | Hook-Java-Methods | 96 | Android |
+| 4 | Specialized-App-Bypasses | 70 | Android, iOS |
 | 5 | Intercept-Network-Traffic | 40 | Android, iOS |
-| 6 | Intercept-Crypto-Operations | 37 | Android, iOS |
+| 6 | Intercept-Crypto-Operations | 36 | Android, iOS |
 | 7 | iOS-Specific-Hooks | 30 | iOS |
 | 8 | Bypass-Anti-Debug-Protections | 24 | Android, iOS |
-| 9 | Bypass-Biometric-Authentication | 13 | Android, iOS |
+| 9 | Bypass-Biometric-Authentication | 12 | Android, iOS |
 | 10 | Enumerate-Classes-Methods | 12 | Android |
-| 11 | File-System-Access | 12 | Android, iOS |
+| 11 | File-System-Access | 11 | Android, iOS |
 | 12 | Hook-Native-Functions | 12 | Android, iOS |
 | 13 | **Windows-Native-Network-Hooks** | **20** | **Windows** |
 | 14 | Memory-Operations | 10 | Android, iOS |
@@ -550,9 +550,9 @@ cat Frida-Skill/SKILL.md
 | 16 | Spoof-Device-Properties | 6 | Android |
 | 17 | Dynamic-Loading | 4 | Android |
 | 18 | WebView-Manipulation | 3 | Android, iOS |
-| 19 | Linux-Native-Tools | 3 | Linux, Android |
+| 19 | Linux-Native-Tools | 2 | Linux, Android |
 | 20 | **macOS-iOS-Hooks** | **45** | **iOS, macOS** |
-|   | **Mobile / Linux / Windows / Apple subtotal** | **701** | | |
+|   | **Mobile / Linux / Windows / Apple subtotal** | **693** | | |
 | 21 | **Windows-Application-Hooks** | **12** | **Windows** |
 | 22 | **Windows-Security-Controls-Bypass** | **15** | **Windows** |
 | 23 | **Windows-Input-and-GUI-Hooks** | **15** | **Windows** |
@@ -562,7 +562,7 @@ cat Frida-Skill/SKILL.md
 | 27 | **Bypass-RASP-And-App-Shielding** | **20** | **Android** |
 | 28 | **Trace-JNI-And-Stalker** | **20** | **Android, iOS** |
 | 29 | cpp/ native bypasses | 32 (31 bypass + master-unified-hooks.js) | Android |
-|   | **Script grand total** | **875** | | |
+|   | **Script grand total** | **867** | | |
 | — | Reverse-Engineering-Tools | 0 (index `README.md`) | Cross |
 | — | Frida-Skill | 0 (skill `SKILL.md`) | Cross |
 

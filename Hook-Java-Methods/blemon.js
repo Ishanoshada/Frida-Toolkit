@@ -79,7 +79,8 @@ hexData
 )
 },
 }
-)   Interceptor.attach(ObjC.classes.CBCharacteristic['- value'].implementation, {
+);
+Interceptor.attach(ObjC.classes.CBCharacteristic['- value'].implementation, {
 onEnter: function (args) {
 const CBChar = new ObjC.Object(args[0])
 let data = CBChar.$ivars['_value']

@@ -8,7 +8,7 @@
 * 
 *
 * Frida.re JS functions to enumerate Java classes and methods 
-* declared in an iOS app. See https: * https: * powerful tool.
+* declared in an Android app. See https://frida.re for more about this powerful tool.
 *
 * "We want to help others achieve interop through reverse
 * engineering" -- @oleavr
@@ -17,14 +17,15 @@
 * # frida -U -f com.target.app -l raptor_frida_android_enum.js --no-pause
 *
 * Get the latest version at:
-* https: */
+* https://github.com/ceramicraft/frida-ios-enum */
 function enumAllClasses()
 {
 var allClasses = [];
 var classes = Java.enumerateLoadedClassesSync();
 classes.forEach(function(aClass) {
 try {
-var className = aClass.match(/[L](.*);/)[1].replace(/\		}
+var className = aClass.match(/[L](.*);/)[1].replace(/\//g, '.');
+}
 catch(err) {} 		allClasses.push(className);
 });
 return allClasses;

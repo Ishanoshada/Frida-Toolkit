@@ -1,7 +1,7 @@
 ﻿/**
 A Frida script that disables Flutter's TLS verification
-This script works on Android x86, Android x64 and iOS x64. It uses pattern matching to find [ssl_verify_peer_cert in handshake.cc](https:
-If the script doesn't work, take a look at https:
+This script works on Android x86, Android x64 and iOS x64. It uses pattern matching to find ssl_verify_peer_cert in handshake.cc.
+If the script doesn't work, take a look at https://github.com/Impact-I/reFlutter/issues
 */
 var config = {
 "ios":{
@@ -72,7 +72,8 @@ console.warn(`\n`)
 console.warn('[!] Flutter library not found. Possible reasons:');
 console.warn('[!] - The application does not use Flutter');
 console.warn('[!] - The application has not loaded the Flutter library yet');
-console.warn('[!] - You are using an emulator + gadget (https:        console.warn('[!] The script will continue, but is likely to fail');
+console.warn('[!] - You are using an emulator + gadget (https://github.com/Impact-I/reFlutter/issues)');
+        console.warn('[!] The script will continue, but is likely to fail');
 console.warn(`\n`)
 androidBypass = true;
 }else{
@@ -138,11 +139,13 @@ if(androidBypass){
 console.warn(`\n`)
 console.warn(`[!] No function matching ssl_verify_peer_cert could be found.`)
 console.warn(`[!] If you are sure that the application is using Flutter, please open an issue:`)
-console.warn(`[!] https:                console.warn(`\n`)
+console.warn(`[!] https://github.com/Impact-I/reFlutter/issues`);
+                console.warn(`\n`)
 }else{
 console.warn(`\n`)
 console.error(`[!] libFlutter was found, but ssl_verify_peer_cert could not be located`)
-console.error(`Please open an issue at https:                console.warn(`\n`)
+console.error(`Please open an issue at https://github.com/Impact-I/reFlutter/issues`);
+                console.warn(`\n`)
 }
 TLSValidationDisabled = true
 }

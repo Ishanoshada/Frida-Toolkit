@@ -53,4 +53,16 @@ return exec.apply(this, arguments);
 };
 });
 var SystemProperties = Java.use("android.os.SystemProperties");
-var RootProperties
+var RootProperties = ["ro.debuggable", "ro.secure", "ro.adb.secure", "ro.build.tags", "ro.build.type", "service.adb.root"];
+SystemProperties.get.overload('java.lang.String').implementation = function (key) {
+if (RootProperties.indexOf(key) > -1) {
+console.log("[+] Bypassing system property: " + key);
+if (key === "ro.debuggable") return "0";
+if (key === "ro.secure" || key === "ro.adb.secure") return "1";
+if (key === "ro.build.tags") return "release-keys";
+if (key === "ro.build.type") return "user";
+if (key === "service.adb.root") return "0";
+}
+return this.get(key);
+};
+});

@@ -1,5 +1,5 @@
-﻿function spoofLocation(newLat: number, newLong: number) {
-function offsetLocation(lat: number, long: number) {
+﻿function spoofLocation(newLat, newLong) {
+function offsetLocation(lat, long) {
 var randLat = lat + (Math.random() - 0.5) * 0.01;
 var randLong = long + (Math.random() - 0.5) * 0.01;
 return {

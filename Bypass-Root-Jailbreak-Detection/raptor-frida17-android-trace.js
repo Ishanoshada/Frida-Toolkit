@@ -7,7 +7,7 @@
 *                                  -- Haruki Murakami, 1Q84
 * 
 * Frida.re JS code to trace arbitrary Java methods and Module functions calls
-* in an Android app for debugging and reverse engineering. See https: * and https: * dynamic instrumentation toolkit.
+* in an Android app for debugging and reverse engineering. See https://frida.re for more about this dynamic instrumentation toolkit.
 *
 * Example usage:
 * $ pipx install frida-tools
@@ -20,7 +20,7 @@
 * @inode-, @federicodotta, @leonjza, @dankluev
 *
 * Get the latest version at:
-* https: */
+* https://github.com/ceramicraft/frida-ios-enum */
 function trace(pattern) {
 var type = (pattern.toString().indexOf("!") === -1) ? "java" : "module";
 if (type === "module") {
@@ -37,7 +37,8 @@ onMatch: function(aClass) {
 if (aClass.match(pattern)) {
 found = true;
 try {
-var className = aClass.match(/[L](.*);/)[1].replace(/\                    } catch (err) {
+var className = aClass.match(/[L](.*);/)[1].replace(/\//g, '.');
+} catch (err) {
 return;
 }                     traceClass(className);
 }

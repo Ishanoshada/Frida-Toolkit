@@ -71,7 +71,8 @@ if (fallback) {
 if (m.enumerateRanges('r-x').length == 0) {
 console.log('[!] No memory ranges found in Flutter library. This is either a Frida bug, or the application is using some kind of RASP.');
 } else {
-console.log('[!] ssl_verify_peer_cert not found. Please open an issue at https:                }
+console.log('[!] ssl_verify_peer_cert not found. Please open an issue at https://github.com/Impact-I/reFlutter/issues');
+}
 } else {
 console.log('[!] ssl_verify_peer_cert not found. Trying again...');
 }

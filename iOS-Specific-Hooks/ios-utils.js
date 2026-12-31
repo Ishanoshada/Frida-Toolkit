@@ -295,14 +295,14 @@ retval.replace(ptr('0x1'));
 });
 }
 function randomString(len) {
-ã€€ã€€len = len || 32;
-ã€€ã€€var $chars = 'ABCDEFGHJKMNPQRSTWXYZabcdefhijkmnprstwxyz2345678';
-ã€€ã€€var maxPos = $chars.length;
-ã€€ã€€var pwd = '';
-ã€€ã€€for (i = 0; i < len; i++) {
-ã€€ã€€ã€€ã€€pwd += $chars.charAt(Math.floor(Math.random() * maxPos));
-ã€€ã€€}
-ã€€ã€€return pwd;
+  len = len || 32;
+  var $chars = 'ABCDEFGHJKMNPQRSTWXYZabcdefhijkmnprstwxyz2345678';
+  var maxPos = $chars.length;
+  var pwd = '';
+  for (i = 0; i < len; i++) {
+    pwd += $chars.charAt(Math.floor(Math.random() * maxPos));
+  }
+  return pwd;
 }
 function rawnsdata() {
 var buf = Memory.alloc(256);

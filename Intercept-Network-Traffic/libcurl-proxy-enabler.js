@@ -1,13 +1,14 @@
 ﻿/* 
 libcurl proxy enabler v0.1
-Github: https:    
+Github: https://github.com/
 frida -n SomeApp.exe -l index.js
 */
 var curl_easy_setopt = Module.findExportByName("libcurl.dll", "curl_easy_setopt");
 console.log(curl_easy_setopt);
 var curl_easy_perform = Module.findExportByName("libcurl.dll", "curl_easy_perform");
 console.log(curl_easy_perform);
-const PROXY_ADDRESS = 'https:const CURLOPT_PROXY = 10004
+const PROXY_ADDRESS = 'http://127.0.0.1:8080';
+const CURLOPT_PROXY = 10004;
 Interceptor.attach(curl_easy_perform, {
 onEnter: function(args) {
 console.log('curl_easy_perform: ');

@@ -2,7 +2,7 @@
 Android SSL Re-pinning frida script v0.2 030417-pier 
 $ adb push burpca-cert-der.crt /data/local/tmp/cert-der.crt
 $ frida -U -f it.app.mobile -l frida-android-repinning.js --no-pause
-https:   
+https://github.com/nowsecure/frida-android-repinning
 UPDATE 20191605: Fixed undeclared var. Thanks to @oleavr and @ehsanpc9999 !
 */
 setTimeout(function(){
@@ -20,8 +20,9 @@ var TrustManagerFactory = Java.use("javax.net.ssl.TrustManagerFactory");
 var SSLContext = Java.use("javax.net.ssl.SSLContext");
 console.log("[+] Loading our CA...")
 var cf = CertificateFactory.getInstance("X.509");
-var httpUrl = URL.$new("http:     
-var bufferedInputStream = BufferedInputStream.$new(httpUrl.openStream());
+// Load the CA certificate pushed to /data/local/tmp/cert-der.crt
+
+var bufferedInputStream = BufferedInputStream.$new(FileInputStream.$new("/data/local/tmp/cert-der.crt"));
 var ca = cf.generateCertificate(bufferedInputStream);
 bufferedInputStream.close();
 var certInfo = Java.cast(ca, X509Certificate);

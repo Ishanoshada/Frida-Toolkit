@@ -1,8 +1,7 @@
 ﻿/**
 This works with Telegram and other APPs that prevent making screenshots. It works by setting FLAG_SECURE = 0x2000 in multiple places
 **/
-import Java from 'frida-java-bridge';
-function log(message: string) {
+function log(message) {
 console.log(`[Screenshot] ${message}`);
 }
 Java.perform(() => {
@@ -14,7 +13,7 @@ const LayoutParams = Java.use('android.view.WindowManager$LayoutParams');
 const WindowManagerImpl = Java.use('android.view.WindowManagerImpl');
 const WindowManagerGlobal = Java.use('android.view.WindowManagerGlobal');
 const SurfaceView = Java.use('android.view.SurfaceView');
-Window.setFlags.implementation = function(flags: number, mask: number) {
+Window.setFlags.implementation = function(flags, mask) {
 if ((flags & FLAG_SECURE) || (mask & FLAG_SECURE)) {
 log(`Blocking FLAG_SECURE in Window.setFlags (bypass #${++bypassCount})`);
 flags = flags & ~FLAG_SECURE;
@@ -22,7 +21,7 @@ mask = mask & ~FLAG_SECURE;
 }
 this.setFlags(flags, mask);
 };
-Window.addFlags.implementation = function(flags: number) {
+Window.addFlags.implementation = function(flags) {
 if (flags & FLAG_SECURE) {
 log(`Blocking FLAG_SECURE in Window.addFlags (bypass #${++bypassCount})`);
 flags = flags & ~FLAG_SECURE;
@@ -31,8 +30,8 @@ if (flags !== 0) {
 this.addFlags(flags);
 }
 };
-LayoutParams.$init.overloads.forEach((constructor: any) => {
-constructor.implementation = function(...args: any[]) {
+LayoutParams.$init.overloads.forEach((constructor) => {
+constructor.implementation = function(...args) {
 const result = constructor.apply(this, args);
 try {
 const flagsField = LayoutParams.class.getDeclaredField('flags');
@@ -47,7 +46,7 @@ return result;
 };
 });
 WindowManagerImpl.addView.overload('android.view.View', 'android.view.ViewGroup$LayoutParams').implementation =
-function(view: any, params: any) {
+function(view, params) {
 try {
 const flagsField = LayoutParams.class.getDeclaredField('flags');
 flagsField.setAccessible(true);
@@ -65,7 +64,7 @@ log(`Removed FLAG_SECURE from WindowManager.addView (type: ${windowType}, bypass
 } catch (e) {}
 this.addView(view, params);
 };
-WindowManagerImpl.updateViewLayout.implementation = function(view: any, params: any) {
+WindowManagerImpl.updateViewLayout.implementation = function(view, params) {
 try {
 const flagsField = LayoutParams.class.getDeclaredField('flags');
 flagsField.setAccessible(true);
@@ -77,7 +76,7 @@ log(`Removed FLAG_SECURE from updateViewLayout (bypass #${++bypassCount})`);
 } catch (e) {}
 this.updateViewLayout(view, params);
 };
-SurfaceView.setSecure.implementation = function(isSecure: boolean) {
+SurfaceView.setSecure.implementation = function(isSecure) {
 if (isSecure) {
 log(`Blocking SurfaceView.setSecure(true) (bypass #${++bypassCount})`);
 }
@@ -88,7 +87,7 @@ const SurfaceControl = Java.use('android.view.SurfaceControl');
 if (SurfaceControl.Transaction) {
 const Transaction = Java.use('android.view.SurfaceControl$Transaction');
 if (Transaction.setSecure) {
-Transaction.setSecure.implementation = function(sc: any, isSecure: boolean) {
+Transaction.setSecure.implementation = function(sc, isSecure) {
 if (isSecure) {
 log(`Blocking SurfaceControl.Transaction.setSecure(true) (bypass #${++bypassCount})`);
 return this.setSecure(sc, false);
@@ -111,7 +110,7 @@ return flags;
 } catch (e) {}
 function clearAllSecureFlags() {
 Java.choose('android.app.Activity', {
-onMatch: function(activity: any) {
+onMatch: function(activity) {
 try {
 const window = activity.getWindow();
 const attrs = window.getAttributes();

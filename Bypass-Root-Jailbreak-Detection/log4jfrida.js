@@ -1,6 +1,7 @@
 ﻿Java.perform(function() {
 console.log('\n-----Log4j check by @Ch0pin-----------------\n');
-console.log('-----https:
+console.log('----- Log4j / GSF cloaking check -----');
+
 try {
 var networkInterface = Java.use('java.net.NetworkInterface');
 var secureSettings = Java.use('android.provider.Settings$Secure');
@@ -96,19 +97,22 @@ console.log("[+] Cloaking Router Mac Address, returning:" + payl0ad);
 return payl0ad;
 }
 contentResolver.query.overload('android.net.Uri', '[Ljava.lang.String;', 'android.os.Bundle', 'android.os.CancellationSignal').implementation = function(uri, str, bundle, sig) {
-if (uri == 'content:                console.log('[+] Cloaking Google Services Framework Identifier Query, returning null');
+if (uri == 'content://com.google.android.gsf.gservices') {
+                console.log('[+] Cloaking Google Services Framework Identifier Query, returning null');
 return null;
 } else
 return payl0ad;
 }
 contentResolver.query.overload('android.net.Uri', '[Ljava.lang.String;', 'java.lang.String', '[Ljava.lang.String;', 'java.lang.String').implementation = function(uri, astr, bstr, cstr, dstr) {
-if (uri == 'content:                console.log('[+] Cloaking Google Services Framework Identifier Query, returning null');
+if (uri == 'content://com.google.android.gsf.gservices') {
+                console.log('[+] Cloaking Google Services Framework Identifier Query, returning null');
 return null;
 } else
 return getApplicationContext.getContentResolver.query(uri, astr, bstr, cstr, dstr);
 }
 contentResolver.query.overload('android.net.Uri', '[Ljava.lang.String;', 'java.lang.String', '[Ljava.lang.String;', 'java.lang.String', 'android.os.CancellationSignal').implementation = function(uri, astr, bstr, cstr, sig) {
-if (uri == 'content:                console.log('[+] Cloaking Google Services Framework Identifier Query, returning null');
+if (uri == 'content://com.google.android.gsf.gservices') {
+                console.log('[+] Cloaking Google Services Framework Identifier Query, returning null');
 return null;
 } else
 return payl0ad;

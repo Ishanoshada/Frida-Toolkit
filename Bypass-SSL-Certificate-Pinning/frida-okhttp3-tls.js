@@ -6,7 +6,7 @@ request
 ) {
 const url = request.url();
 console.log("[Intercepted] URL:", url.toString());
-const redirect = "https:
+const redirect = "https://tls.peet.ws/api/all";
 const builder = request.newBuilder();
 const redirected = builder.url(redirect).build();
 const call = originalNewCall.call(this, redirected);

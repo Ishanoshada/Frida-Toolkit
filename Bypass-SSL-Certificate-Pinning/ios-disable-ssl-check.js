@@ -14,4 +14,3 @@ retval.replace(0);
 },
 });
 });
-pts QQGroup: 143824179 .

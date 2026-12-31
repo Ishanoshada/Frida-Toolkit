@@ -7,7 +7,7 @@
 *                        -- Fyodor Dostoevsky, The Brothers Karamazov
 * 
 * Frida.re JS code to enumerate Java classes and methods declared in an 
-* Android app. See https: * further information on this world-class dynamic instrumentation toolkit.
+* Android app. See https://frida.re for further information on this world-class dynamic instrumentation toolkit.
 *
 * Example usage:
 * $ pipx install frida-tools
@@ -17,13 +17,14 @@
 * Frida 17.3.2 on macOS 15.6.1 with Redmi Note 10S (Android 11)
 *
 * Get the latest version at:
-* https: */
+* https://github.com/ceramicraft/frida-ios-enum */
 function enumAllClasses() {
 var allClasses = [];
 var classes = Java.enumerateLoadedClassesSync();
 classes.forEach(function(aClass) {
 try {
-var className = aClass.match(/[L](.*);/)[1].replace(/\        } catch (err) {
+var className = aClass.match(/[L](.*);/)[1].replace(/\//g, '.');
+} catch (err) {
 return;
 }         allClasses.push(className);
 });

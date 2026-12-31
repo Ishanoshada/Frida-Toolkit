@@ -609,4 +609,8 @@ console.log("Headers:");
 for (const [key, value] of Object.entries(connInfo.responseHeaders)) {
 console.log(`  ${key}: ${value}`);
 }
-try {
+  } catch (e) {
+    console.log(`[-] Error logging OkHttp response: ${e}`);
+  }
+}
+});

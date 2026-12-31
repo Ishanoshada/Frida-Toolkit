@@ -2,7 +2,9 @@
 * Name: iOS Deeplink Fuzzing
 * OS: iOS
 * 
-* Source: https: * Edited: https: ************************************************************************
+* Source: https://github.com/frida/frida-ios-deeplink-fuzzing
+* Edited: https://frida.re
+************************************************************************
 *
 * Usage:
 *     frida -U --no-pause -l ios-deeplink-fuzzing.js -f com.someapp.dev
@@ -11,7 +13,7 @@
 *     getSchemes();
 *
 * Open a URL (deeplink) system-wide:
-*     openURL("somescheme: *
+*     openURL("somescheme://");
 * Get all apps for a given URL scheme:
 *     getApps("somescheme");
 *
@@ -25,9 +27,10 @@
 *     addFuzzStringsFromFile("/tmp/wordlist.txt");
 *
 * Fuzz a URL (deeplink) - wehere '{0}' is the placeholder for insertion point:
-*     fuzz("somescheme: *
+*     fuzz("somescheme://{0}");
 * You might want to call 'openURL()' once for the target URL (deeplink) before fuzzing to dismiss any prompt that might appear:
-*     openURL("somescheme: *     fuzz("somescheme: *
+*     openURL("somescheme://");
+*     fuzz("somescheme://{0}");
 ************************************************************************/
 function getSchemes() {
 var dictionary = ObjC.classes.NSBundle.mainBundle().infoDictionary().objectForKey_("CFBundleURLTypes");
@@ -167,8 +170,9 @@ console.log("Wordlist has been loaded successfully.");
 }
 }
 function fuzz(url) {
-var apps = getApps(url.split(':if (apps.length > 1) {
-console.error("Multiple apps handle this URL scheme, script will now exit!\nApps: [" + apps.join(", " + "]"));
+var apps = getApps(url.split('://')[0]);
+if (apps.length > 1) {
+console.error("Multiple apps handle this URL scheme, script will now exit!\nApps: [" + apps.join(", ") + "]");
 return;
 }
 var app = apps[0];
